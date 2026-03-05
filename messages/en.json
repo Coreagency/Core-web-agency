@@ -1,0 +1,550 @@
+{
+  "common": {
+    "brand": "Core Web Agency",
+    "brandSubtitle": "A specialized web agency building digital products",
+    "language": "Language",
+    "english": "English",
+    "arabic": "Arabic",
+    "learnMore": "Learn more",
+    "readMore": "Read more",
+    "submit": "Submit",
+    "loading": "Loading...",
+    "search": "Search",
+    "next": "Next",
+    "previous": "Previous",
+    "actions": "Actions",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "register": "Register",
+    "forgotPassword": "Forgot password",
+    "logout": "Sign out",
+    "save": "Save changes",
+    "bookCall": "Book a call",
+    "chatOnWhatsApp": "Chat on WhatsApp"
+  },
+  "nav": {
+    "home": "Home",
+    "solutions": "Solutions",
+    "services": "Services",
+    "pricing": "Pricing",
+    "caseStudies": "Case studies",
+    "contact": "Contact",
+    "auth": "Auth",
+    "dashboard": "Dashboard",
+    "book": "Book",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation"
+  },
+  "hero": {
+    "badge": "Your development partner in Saudi Arabia",
+    "title": "Scalable digital systems for Saudi businesses",
+    "description": "Tailored websites, dashboards, and software for retail, clinics, real estate, and startups.",
+    "primaryCta": "Start your project",
+    "secondaryCta": "View our work",
+    "trustLine": "50+ projects · 6 industries · 10+ years experience · Multinational team",
+    "mockupLabel": "System mockup",
+    "mockupSublabel": "Add your dashboard or product screenshot",
+    "stat1Value": "+38%",
+    "stat1Label": "Average activation uplift",
+    "stat2Value": "2-6 weeks",
+    "stat2Label": "Typical delivery timeline",
+    "stat3Value": "24h",
+    "stat3Label": "First response time"
+  },
+  "trustSection": {
+    "title": "Trust & authority",
+    "subtitle": "Saudi-based. We work with retail, clinics, real estate, and startups.",
+    "metric1Value": "50+",
+    "metric1Label": "Projects delivered",
+    "metric2Value": "6",
+    "metric2Label": "Industries served",
+    "metric3Value": "10+",
+    "metric3Label": "Years combined experience",
+    "industriesLabel": "Industries we serve",
+    "industry1": "Retail",
+    "industry2": "Clinics",
+    "industry3": "Real estate",
+    "industry4": "Startups",
+    "teamLabel": "Our team",
+    "teamCaption": "Core Web Agency team · Riyadh",
+    "trustedBy": "Trusted by businesses across Saudi Arabia",
+    "businessesWeWorkedWith": "Businesses we've worked with"
+  },
+  "solutionBlocks": {
+    "title": "How we solve business problems",
+    "subtitle": "Problem, solution, and outcome by sector.",
+    "solutionLabel": "Our solution",
+    "outcomeLabel": "Your outcome",
+    "retail": {
+      "label": "Retail",
+      "headline": "Digital systems for retail operations",
+      "problem": "Inventory, sales, and customer data live in silos. Scaling store and online channels is slow and error-prone.",
+      "solution": "Unified dashboards, POS integration, and e-commerce systems that sync stock and orders in real time.",
+      "outcome": "One source of truth, fewer stock errors, and faster scaling across channels."
+    },
+    "clinics": {
+      "label": "Clinics",
+      "headline": "Booking and management for clinics",
+      "problem": "Manual scheduling and patient follow-up drain staff time. No single view of capacity or outcomes.",
+      "solution": "Custom booking systems, patient records workflows, and automated reminders tailored to your clinic.",
+      "outcome": "Higher occupancy, less no-show, and more time for patient care."
+    },
+    "realestate": {
+      "label": "Real estate",
+      "headline": "Listing and CRM systems for real estate",
+      "problem": "Listings and leads are scattered. Follow-up and reporting are manual and inconsistent.",
+      "solution": "Listing portals and CRM tools that centralize properties, leads, and tasks with clear pipelines.",
+      "outcome": "Faster lead conversion and professional reporting for owners and partners."
+    },
+    "startups": {
+      "label": "Startups",
+      "headline": "MVP and SaaS builds for startups",
+      "problem": "You need a reliable first product or a scalable SaaS without a large in-house team.",
+      "solution": "Lean MVPs and scalable web apps: architecture, design, and development with modern stack.",
+      "outcome": "Launch on time with a solid foundation for growth and iteration."
+    }
+  },
+  "solutions": {
+    "problemLabel": "The challenge",
+    "solutionLabel": "Our approach",
+    "retail": {
+      "title": "Digital systems for retail",
+      "description": "E-commerce, inventory sync, and multi-location dashboards for retail operations.",
+      "problem": "Inventory, sales, and customer data live in silos. Scaling store and online channels is slow and error-prone.",
+      "solution": "Unified dashboards, POS integration, and e-commerce systems that sync stock and orders in real time.",
+      "cta": "Discuss your retail project"
+    },
+    "clinics": {
+      "title": "Booking and management for clinics",
+      "description": "Appointment systems, patient workflows, and reminders for clinics and practices.",
+      "problem": "Manual scheduling and patient follow-up drain staff time. No single view of capacity or outcomes.",
+      "solution": "Custom booking systems, patient records workflows, and automated reminders tailored to your clinic.",
+      "cta": "Discuss your clinic project"
+    },
+    "realEstate": {
+      "title": "Listing and CRM systems for real estate",
+      "description": "Property listings, lead pipelines, and CRM tools for agencies and developers.",
+      "problem": "Listings and leads are scattered. Follow-up and reporting are manual and inconsistent.",
+      "solution": "Listing portals and CRM tools that centralize properties, leads, and tasks with clear pipelines.",
+      "cta": "Discuss your real estate project"
+    },
+    "startups": {
+      "title": "MVP and SaaS builds for startups",
+      "description": "Lean MVPs and scalable web apps for product-led startups.",
+      "problem": "You need a reliable first product or a scalable SaaS without a large in-house team.",
+      "solution": "Lean MVPs and scalable web apps: architecture, design, and development with modern stack.",
+      "cta": "Discuss your startup project"
+    },
+    "foodBeverage": {
+      "title": "Restaurants & F&B",
+      "description": "Online ordering, table booking, menus, and multi-branch management for restaurants and food businesses.",
+      "problem": "Orders and reservations are manual or scattered across tools. No single view of inventory, capacity, or delivery.",
+      "solution": "Ordering and booking systems, menu management, and dashboards that connect front-of-house, kitchen, and delivery.",
+      "cta": "Discuss your F&B project"
+    },
+    "education": {
+      "title": "Education & EdTech",
+      "description": "Enrollment, scheduling, and learning portals for schools, academies, and training centers.",
+      "problem": "Enrollment and scheduling are manual. Parents and students lack a clear portal; reporting is scattered.",
+      "solution": "Enrollment and scheduling systems, parent/student portals, and dashboards for attendance and progress.",
+      "cta": "Discuss your education project"
+    }
+  },
+  "industryFocus": {
+    "title": "Industry focus",
+    "subtitle": "Sectors we work in.",
+    "retailTitle": "Retail digital systems",
+    "retailDesc": "E-commerce, inventory sync, and multi-location dashboards for retail operations.",
+    "clinicsTitle": "Clinic booking & management",
+    "clinicsDesc": "Appointment systems, patient workflows, and reminders for clinics and practices.",
+    "realestateTitle": "Real estate listing & CRM",
+    "realestateDesc": "Property listings, lead pipelines, and CRM tools for agencies and developers.",
+    "startupsTitle": "Startup MVP & SaaS",
+    "startupsDesc": "MVPs and scalable SaaS platforms for product-led startups.",
+    "foodBeverageTitle": "Restaurants & F&B",
+    "foodBeverageDesc": "Online ordering, table booking, menus, and multi-branch management for restaurants and food businesses.",
+    "educationTitle": "Education & EdTech",
+    "educationDesc": "Enrollment, scheduling, and learning portals for schools, academies, and training centers."
+  },
+  "processSection": {
+    "title": "Our process",
+    "subtitle": "Discovery through to ongoing support.",
+    "stepLabel": "Step {number}",
+    "discoveryTitle": "Discovery",
+    "discoveryDesc": "Goals, scope, and constraints aligned in a structured kickoff.",
+    "uiTitle": "UI",
+    "uiDesc": "Product design and UI/UX aligned with your brand and users.",
+    "buildTitle": "Build",
+    "buildDesc": "Iterative development with clear milestones and demos.",
+    "launchTitle": "Launch",
+    "launchDesc": "Deployment, handover, and go-live support.",
+    "supportTitle": "Continuous support",
+    "supportDesc": "Ongoing iteration, maintenance, and growth experiments as needed."
+  },
+  "caseStudiesPreview": {
+    "title": "Selected work",
+    "subtitle": "Recent projects.",
+    "industryLabel": "Industry",
+    "viewCaseStudy": "View case study",
+    "viewAll": "View all case studies"
+  },
+  "aboutPreview": {
+    "title": "About us",
+    "story": "Core Web Agency is a Saudi-based development agency. We build digital systems and websites for retail, clinics, real estate, and startups.",
+    "teamCaption": "Our team · Saudi Arabia"
+  },
+  "finalCta": {
+    "title": "Let's build your next digital system.",
+    "description": "Saudi-based. Discovery to launch and support.",
+    "cta": "Start your project",
+    "whatsapp": "Contact on WhatsApp",
+    "bookCall": "Book a call"
+  },
+  "sections": {
+    "socialProofTitle": "Clients and partners",
+    "servicesTitle": "Services",
+    "pricingTitle": "Pricing",
+    "testimonialsTitle": "What clients say",
+    "testimonialsSubtitle": "Outcomes and feedback from businesses we've worked with.",
+    "faqTitle": "Frequently asked questions",
+    "ctaTitle": "Build your next digital system",
+    "ctaDescription": "One call to align on goals and next steps.",
+    "ctaButton": "Book a call"
+  },
+  "marketing": {
+    "serviceItems": {
+      "strategyTitle": "Digital strategy",
+      "strategyDesc": "Clear goals, positioning, and roadmap before execution.",
+      "designTitle": "Product design",
+      "designDesc": "Fast UI/UX systems focused on usability and clarity.",
+      "engineeringTitle": "Web engineering",
+      "engineeringDesc": "Production-grade Next.js platforms with scalable architecture.",
+      "growthTitle": "Growth optimization",
+      "growthDesc": "Analytics-driven iteration to increase activation and conversion."
+    },
+    "socialProofBrands": {
+      "b1": "FlowFin",
+      "b2": "LaunchLayer",
+      "b3": "NexaOps",
+      "b4": "PeakLabs"
+    },
+    "pricingItems": {
+      "starter": {
+        "name": "Starter",
+        "price": "$1,500",
+        "desc": "Landing page and conversion setup for early-stage teams."
+      },
+      "growth": {
+        "name": "Growth",
+        "price": "$3,500",
+        "desc": "Multi-page website and lead automation for scaling businesses."
+      },
+      "scale": {
+        "name": "Scale",
+        "price": "$6,500",
+        "desc": "Advanced web app experience with dashboards and integrations."
+      }
+    },
+    "faqItems": {
+      "q1": {
+        "q": "How quickly can we launch?",
+        "a": "Most projects go live in 2-6 weeks depending on complexity."
+      },
+      "q2": {
+        "q": "Do you provide ongoing support?",
+        "a": "Yes, we offer retainers for iteration, maintenance, and growth experiments."
+      },
+      "q3": {
+        "q": "Can you work with our internal team?",
+        "a": "Absolutely. We collaborate with product, engineering, and marketing teams."
+      },
+      "q4": {
+        "q": "What does a typical website cost?",
+        "a": "Projects range from landing pages to full web apps. We share a clear scope and quote after a short discovery call."
+      },
+      "q5": {
+        "q": "What happens after I contact you?",
+        "a": "We reply within 24 hours, then set up a short discovery call to align on goals, scope, and timeline. After that you get a proposal and next steps."
+      },
+      "q6": {
+        "q": "How long does a typical project take?",
+        "a": "From 2 weeks for a landing page or simple site to 6–12 weeks for a full web app or dashboard. We agree on a timeline before starting."
+      }
+    },
+    "fallbackTestimonials": {
+      "t1": {
+        "name": "Maya Hasan",
+        "role": "CMO",
+        "company": "FlowFin",
+        "quote": "Core Web Agency helped us double qualified leads in less than two months."
+      },
+      "t2": {
+        "name": "Ahmad Salem",
+        "role": "Founder",
+        "company": "NexaOps",
+        "quote": "Clear process, strong execution, and an interface our users loved immediately."
+      }
+    }
+  },
+  "servicesPage": {
+    "title": "Our services",
+    "description": "From idea validation to continuous optimization, we cover the full digital product lifecycle."
+  },
+  "pricingPage": {
+    "title": "Pricing",
+    "description": "Choose a package and customize it to your goals."
+  },
+  "caseStudiesPage": {
+    "title": "Case studies",
+    "description": "Real outcomes from product and growth engagements."
+  },
+  "caseStudyDetail": {
+    "challengeTitle": "Challenge",
+    "approachTitle": "Approach",
+    "outcomeTitle": "Outcome",
+    "metricsTitle": "Key metrics",
+    "metricsDescription": "Business impact from this engagement."
+  },
+  "contactPage": {
+    "title": "Contact us",
+    "description": "Tell us about your project and we will get back to you shortly.",
+    "replyExpectation": "We reply within 24 hours. Free 15‑min discovery call to align on goals and next steps.",
+    "dataNote": "We use your details only to respond to your request and will not share them with third parties.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "company": "Company (optional)",
+    "projectType": "Project type",
+    "budgetRange": "Budget range",
+    "timeline": "Expected timeline",
+    "goal": "Primary business goal",
+    "message": "Message",
+    "trustTitle": "Why teams choose us",
+    "trust1": "Practical roadmap in one call",
+    "trust2": "Clear milestones and scope from day one",
+    "trust3": "Fast communication and transparent delivery",
+    "success": "Lead submitted successfully.",
+    "error": "Something went wrong, please try again."
+  },
+  "authPage": {
+    "title": "Welcome back",
+    "description": "Access your workspace and manage leads and content.",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "loginButton": "Sign in",
+    "registerButton": "Create account",
+    "forgotButton": "Send reset link",
+    "loginSuccess": "Signed in successfully.",
+    "registerSuccess": "Account created. Check your inbox for confirmation.",
+    "forgotSuccess": "Password reset email sent.",
+    "error": "Authentication failed. Please verify your details.",
+    "confirmEmail": "Check your email to confirm your account.",
+    "errorEmailExists": "This email is already registered. Try logging in.",
+    "errorPassword": "Password does not meet requirements (e.g. minimum length)."
+  },
+  "dashboard": {
+    "overviewTitle": "Dashboard overview",
+    "overviewDescription": "Track leads and manage your marketing content.",
+    "leads": "Leads",
+    "pipeline": "Pipeline",
+    "followUps": "Follow-ups",
+    "team": "Team",
+    "analytics": "Analytics",
+    "content": "Content",
+    "settings": "Settings",
+    "report": "Report",
+    "sidebarNav": "Dashboard navigation",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "welcome": "Welcome to your agency dashboard",
+    "welcomeUser": "Welcome, {name}",
+    "dashboardLabel": "Dashboard",
+    "totalLeads": "Total leads",
+    "publishedCaseStudies": "Published case studies",
+    "activeServices": "Active services",
+    "manageAccount": "Manage account",
+    "emptyStateLeads": "No leads yet. They'll appear here when someone submits your contact form.",
+    "emptyStateLeadsAction": "View contact page",
+    "emptyStatePipeline": "No leads in the pipeline yet. New inquiries will show up here once they're added.",
+    "emptyStateAnalytics": "No traffic or conversions yet. Data will appear as visitors and leads come in.",
+    "onboardingBanner": "Start by checking Analytics or adding team members from the sidebar."
+  },
+  "leadsTable": {
+    "title": "Leads",
+    "description": "Incoming leads from your contact form.",
+    "empty": "No leads found.",
+    "name": "Name",
+    "email": "Email",
+    "projectType": "Project",
+    "budgetRange": "Budget",
+    "timeline": "Timeline",
+    "priority": "Priority",
+    "status": "Status",
+    "owner": "Owner",
+    "unassigned": "Unassigned",
+    "allStatuses": "All statuses",
+    "allOwners": "All owners",
+    "ownerPlaceholder": "Assign owner",
+    "followUpAt": "Next follow-up",
+    "followUpCount": "Follow-ups",
+    "followUpAction": "Send follow-up",
+    "savedViewAll": "View: All",
+    "savedViewHot": "View: Hot leads",
+    "savedViewUnassigned": "View: Unassigned",
+    "savedViewDue": "View: Follow-up due",
+    "savedViewWon": "View: Won",
+    "exportCsv": "Export leads CSV",
+    "phone": "Phone",
+    "company": "Company",
+    "message": "Message",
+    "createdAt": "Created at",
+    "page": "Page",
+    "statusUpdateSuccess": "Lead status updated.",
+    "statusUpdateError": "Could not update lead status.",
+    "ownerUpdateSuccess": "Lead owner updated.",
+    "ownerUpdateError": "Could not update lead owner.",
+    "followUpSuccess": "Follow-up email sent.",
+    "followUpError": "Could not send follow-up email.",
+    "saveFilters": "Save filters",
+    "savedFiltersSuccess": "Filters saved.",
+    "savedFiltersError": "Could not save filters.",
+    "statuses": {
+      "new": "New",
+      "contacted": "Contacted",
+      "proposal": "Proposal",
+      "won": "Won",
+      "lost": "Lost"
+    }
+  },
+  "followUpsPage": {
+    "title": "Follow-up queue",
+    "description": "Leads that are due for follow-up communication.",
+    "empty": "No follow-ups due right now. When leads have a follow-up date, they'll appear here.",
+    "emptyAction": "View leads",
+    "dueAt": "Due at:",
+    "count": "Follow-ups sent:"
+  },
+  "teamPage": {
+    "title": "Team management",
+    "description": "View team members and assign lead ownership.",
+    "members": "Members",
+    "membersDescription": "Profiles synced from authenticated users.",
+    "empty": "No team members yet.",
+    "active": "Active",
+    "inactive": "Inactive",
+    "addMember": "Add member",
+    "inviteByEmail": "Invite by email",
+    "invitePlaceholder": "Email address",
+    "invite": "Send invite",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "deactivateSuccess": "Member deactivated.",
+    "activateSuccess": "Member activated.",
+    "inviteSuccess": "Invite sent.",
+    "inviteError": "Could not send invite.",
+    "cancel": "Cancel",
+    "roleMember": "Member",
+    "roleAdmin": "Admin",
+    "roleUpdateSuccess": "Role updated.",
+    "roleUpdateError": "Could not update role."
+  },
+  "pipeline": {
+    "title": "Sales pipeline",
+    "description": "Track lead progression from new inquiries to closed deals.",
+    "items": "leads"
+  },
+  "reportPage": {
+    "title": "Executive Report",
+    "analytics": "Analytics summary",
+    "pageViews": "Page views (30d)",
+    "conversions": "Lead conversions (30d)",
+    "bookClicks": "Book-call clicks (30d)",
+    "conversionRate": "Conversion rate",
+    "leads": "Leads",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company",
+    "status": "Status",
+    "priority": "Priority",
+    "createdAt": "Created",
+    "print": "Print / Save as PDF"
+  },
+  "analyticsPage": {
+    "title": "Analytics",
+    "description": "Monitor traffic, lead conversions, and engagement trends.",
+    "visitorsToday": "Visitors today",
+    "visitorsThisWeek": "Visitors this week",
+    "visitorsThisMonth": "Visitors this month",
+    "leadsToday": "Leads today",
+    "totalLeads": "Total leads",
+    "conversionRate": "Conversion rate",
+    "pageViews": "Page views (30d)",
+    "conversions": "Lead conversions (30d)",
+    "bookClicks": "Book-call clicks (30d)",
+    "followUpsSent": "Follow-ups sent (30d)",
+    "trendTitle": "Page-view trend (30d)",
+    "trendViews": "Views",
+    "trendConversions": "Conversions",
+    "topPagesTitle": "Top visited pages",
+    "pageColumn": "Page",
+    "viewsColumn": "Views",
+    "leadSourcesTitle": "Lead sources",
+    "exportCsv": "Export analytics CSV",
+    "localeBreakdown": "Locale breakdown",
+    "noData": "No analytics events found yet."
+  },
+  "bookPage": {
+    "title": "Book a discovery call",
+    "description": "Pick a time that works for your team and we will discuss goals, scope, and next steps.",
+    "fallback": "Set NEXT_PUBLIC_CALENDLY_URL to display your booking widget."
+  },
+  "contentPage": {
+    "title": "Content management",
+    "description": "Manage services, testimonials, and case studies from Supabase.",
+    "servicesLabel": "Services",
+    "testimonialsLabel": "Testimonials",
+    "caseStudiesLabel": "Case studies",
+    "tableLabel": "Supabase table"
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "description": "Update account preferences and session controls."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "subtitle": "Custom development agency for Saudi businesses. Retail, clinics, real estate, startups.",
+    "skipToContent": "Skip to main content",
+    "links": "Links",
+    "services": "Services",
+    "pricing": "Pricing",
+    "caseStudies": "Case studies",
+    "contact": "Contact",
+    "book": "Book"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "privacyIntro": "We respect your privacy and process your data responsibly.",
+    "privacyBody1": "We collect contact details and project context when you submit forms on this website.",
+    "privacyBody2": "We use your information to reply to inquiries, provide services, and improve our offerings.",
+    "privacyBody3": "We do not sell your personal data. You can request data deletion by contacting us.",
+    "termsTitle": "Terms of Service",
+    "termsIntro": "These terms govern use of our website and service engagement process.",
+    "termsBody1": "Project scope, pricing, and timelines are confirmed in written proposals or contracts.",
+    "termsBody2": "Both parties agree to timely communication and collaborative feedback during delivery.",
+    "termsBody3": "All intellectual property and handover terms are defined in signed project agreements."
+  },
+  "errors": {
+    "notFound": "Item not found",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The page you're looking for doesn't exist or has been moved.",
+    "notFoundHome": "Back to home",
+    "notFoundContact": "Contact us",
+    "errorTitle": "Something went wrong",
+    "errorDescription": "An error occurred. You can try again.",
+    "retry": "Try again"
+  }
+}

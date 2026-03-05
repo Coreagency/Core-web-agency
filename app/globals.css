@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Attractive surface system: warm tint base, white cards, rich teal primary */
+    --background: 168 28% 98%;
+    --foreground: 218 28% 14%;
+    --muted: 168 30% 94%;
+    --muted-foreground: 218 12% 40%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 28% 14%;
+    --border: 168 22% 88%;
+    --input: 168 22% 88%;
+    --primary: 168 58% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 168 28% 92%;
+    --secondary-foreground: 218 28% 14%;
+    --accent: 168 52% 34%;
+    --accent-foreground: 0 0% 100%;
+    --ring: 168 58% 26%;
+    --radius: 0.5rem;
+    --radius-card: 1rem;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+    /* Typography */
+    --text-display: clamp(2.5rem, 5vw + 1.5rem, 4rem);
+    --text-h1: clamp(2rem, 3vw + 1rem, 2.75rem);
+    --text-h2: clamp(1.75rem, 2.5vw + 0.75rem, 2.25rem);
+    --text-h3: clamp(1.25rem, 1.5vw + 0.5rem, 1.5rem);
+    --text-lead: 1.25rem;
+    --text-body: 1rem;
+    --leading-tight: 1.2;
+    --leading-snug: 1.35;
+    --leading-body: 1.6;
+    --leading-relaxed: 1.75;
+    --max-read: 65ch;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  /* Arabic: improved line-height and letter-spacing for readability */
+  [lang="ar"] {
+    line-height: 1.85;
+    letter-spacing: 0.01em;
+  }
+
+  [lang="ar"] h1,
+  [lang="ar"] h2,
+  [lang="ar"] h3 {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  [lang="ar"] p {
+    line-height: 1.9;
+  }
+
+  /* Heading hierarchy: stronger weight and size */
+  h1 {
+    font-size: var(--text-display);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+  }
+}
+
+@layer utilities {
+  .max-w-read {
+    max-width: var(--max-read);
+  }
+
+  /* Dashboard: modern card surface */
+  .dashboard-card {
+    border-radius: 0.75rem;
+    border-width: 1px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .dashboard-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+}
