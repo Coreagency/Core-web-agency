@@ -59,7 +59,7 @@ export function HeroSection({ locale }: { locale: string }) {
           <div className="mt-10 flex flex-wrap gap-4">
             <Button asChild size="lg" className="rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
               <TrackedLink
-                href={`/${locale}/contact`}
+                href={`/${locale}/demo`}
                 locale={locale}
                 eventName="cta_contact_click"
               >

@@ -201,6 +201,773 @@
     "whatsapp": "تواصل عبر واتساب",
     "bookCall": "احجز مكالمة"
   },
+  "demoShowcase": {
+    "builderLabel": "عرض حي",
+    "title": "شاهد موقعك وهو يتشكل",
+    "subtitle": "اختر أسلوباً واعرض شكلاً قريباً لموقعك. هذا عرض بسيط وليس أداة بناء كاملة.",
+    "defaultBrand": "Core Web Agency",
+    "brandLabel": "اسم العلامة",
+    "brandPlaceholder": "اكتب اسم علامتك",
+    "brandHint": "غيّر الاسم لتشاهد كيف ستبدو علامتك.",
+    "chipLayout": "التخطيط",
+    "chipPalette": "الألوان",
+    "chipTypography": "الخطوط",
+    "chipCTA": "الدعوة",
+    "navLabel": "التنقل",
+    "previewLabel": "معاينة",
+    "previewButton": "معاينة",
+    "sectionsLabel": "الأقسام",
+    "bestForLabel": "مناسب لـ",
+    "sections": {
+      "hero": "البطل",
+      "services": "الخدمات",
+      "proof": "الثقة",
+      "cta": "الدعوة"
+    },
+    "templates": {
+      "studio": {
+        "tag": "تحريري",
+        "name": "ستوديو",
+        "desc": "تخطيط دافئ وواثق مع عناوين قوية لـ {brand}.",
+        "bestFor": "وكالات متخصصة، محافظ أعمال، خدمات مميزة"
+      },
+      "clinic": {
+        "tag": "هادئ",
+        "name": "عيادة",
+        "desc": "بنية تركز على الثقة مع نتائج واضحة لـ {brand}.",
+        "bestFor": "العيادات، خدمات صحية، أعمال تعتمد على المواعيد"
+      },
+      "storefront": {
+        "tag": "تجاري",
+        "name": "متجر",
+        "desc": "أقسام تركّز على المنتج مع دعوات سريعة لـ {brand}.",
+        "bestFor": "التجزئة، المطاعم، الأعمال متعددة الفروع"
+      },
+      "realestate": {
+        "tag": "فاخر",
+        "name": "عقارات",
+        "desc": "واجهة راقية للعقارات مع سرد قيمة واضح لـ {brand}.",
+        "bestFor": "الوكالات، الوسطاء، مطورو المشاريع"
+      }
+    },
+    "imageAlt": "معاينة {brand}",
+    "footerNote": "تريد تخصيصاً؟ يمكننا تبديل العلامة والنصوص والأقسام خلال ساعات قليلة."
+  },
+  "demoBuilder": {
+    "label": "منشئ العرض",
+    "title": "خصّص عرضاً كاملاً للموقع",
+    "subtitle": "عدّل بسرعة وشاهد المعاينة تتغير فوراً.",
+    "defaultBrand": "Core Web Agency",
+    "brandLabel": "اسم العلامة",
+    "brandPlaceholder": "اكتب اسم علامتك",
+    "industryLabel": "القطاع",
+    "toneLabel": "نبرة الصوت",
+    "paletteLabel": "لوحة الألوان",
+    "tipTitle": "نصيحة سريعة",
+    "tipBody": "اجعل العنوان قصيراً ومركّزاً على النتائج. يمكننا كتابة النص النهائي معك.",
+    "previewBadge": "صفحة كاملة",
+    "ctaPrimary": "تواصل معنا",
+    "ctaSecondary": "عرض الخدمات",
+    "nextStepTitle": "جاهز لتخصيص أعمق؟",
+    "nextStepBody": "يمكننا تكييف هذا العرض مع عرضك ومرئياتك بدقة.",
+    "imageAlt": "صورة عرض {brand}",
+    "pages": {
+      "home": "الرئيسية",
+      "about": "من نحن",
+      "services": "الخدمات",
+      "contact": "تواصل"
+    },
+    "labels": {
+      "service": "خدمة",
+      "serviceDetail": "تركيز الخدمة",
+      "testimonials": "آراء العملاء",
+      "faq": "الأسئلة الشائعة",
+      "about": "من نحن",
+      "services": "الخدمات",
+      "nextStep": "الخطوة التالية"
+    },
+    "actions": {
+      "resetServices": "إعادة خدمات القطاع"
+    },
+    "servicesInteractive": {
+      "confirmed": "تم الاختيار: {date} الساعة {time}",
+      "selected": "المحدد: {value}",
+      "count": "تم تحديد {count} عناصر",
+      "level": "المستوى {level}"
+    },
+    "servicesWidget": {
+      "bookingTitle": "حجز مباشر",
+      "bookingSubtitle": "دع العملاء يختارون الموعد",
+      "dateLabel": "التاريخ",
+      "timeLabel": "الوقت",
+      "times": "09:00|11:00|13:00|15:00|17:00",
+      "bookButton": "حجز الموعد",
+      "confirmed": "تم الاختيار: {date} الساعة {time}",
+      "pickTime": "اختر التاريخ والوقت لمعاينة الحجز",
+      "configTitle": "مُعدّل الخدمة",
+      "configSubtitle": "اختر الباقة والإضافات",
+      "tiers": {
+        "standard": "أساسي",
+        "premium": "مميز",
+        "enterprise": "مؤسسات"
+      },
+      "addons": {
+        "analytics": "تحليلات متقدمة",
+        "support": "دعم أولوية",
+        "multilang": "متعدد اللغات"
+      },
+      "cartTitle": "الخطة المقترحة",
+      "noAddons": "لا توجد إضافات",
+      "total": "الإجمالي التقديري",
+      "addToPlan": "أضف للاقتراح"
+    },
+    "editorSections": {
+      "hero": "البطل",
+      "about": "من نحن",
+      "services": "الخدمات",
+      "testimonials": "آراء العملاء",
+      "faq": "الأسئلة الشائعة",
+      "contact": "التواصل"
+    },
+    "fields": {
+      "heroHeadline": "العنوان",
+      "heroSubhead": "الوصف",
+      "heroPrimary": "دعوة أساسية",
+      "heroSecondary": "دعوة ثانوية",
+      "aboutTitle": "عنوان من نحن",
+      "aboutBody": "نص من نحن",
+      "serviceTitle": "خدمة {number}",
+      "testimonialName": "شهادة {number}",
+      "faqQuestion": "سؤال {number}",
+      "contactTitle": "عنوان التواصل",
+      "contactBody": "نص التواصل",
+      "contactButton": "زر التواصل"
+    },
+    "palettes": {
+      "emerald": "أخضر",
+      "amber": "عنبر",
+      "sky": "سماوي",
+      "slate": "رمادي"
+    },
+    "widgets": {
+      "retail": [
+        {
+          "type": "options",
+          "title": "فلتر المجموعات",
+          "subtitle": "اعرض طريقة تصفح المتجر",
+          "optionLabel": "المجموعات",
+          "options": "وصل حديثاً|الأكثر مبيعاً|موسمي|تخفيضات",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "صغير",
+            "maxLabel": "كبير",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "input",
+          "title": "فحص المخزون",
+          "subtitle": "ابحث برمز المنتج",
+          "optionLabel": "بحث المنتج",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "تحقق",
+          "helper": "مخزون لحظي عبر الفروع.",
+          "helperActive": "تم تحديث التوفر في المعاينة.",
+          "placeholder": "اكتب SKU أو اسم المنتج",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "slider",
+          "title": "بناء العرض",
+          "subtitle": "حجم الباندل والحافز",
+          "optionLabel": "",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "باندل صغير",
+            "maxLabel": "باندل كبير",
+            "priceLabel": "زيادة متوقعة",
+            "basePrice": "350",
+            "defaultValue": "3"
+          }
+        }
+      ],
+      "clinic": [
+        {
+          "type": "booking",
+          "title": "حجز المواعيد",
+          "subtitle": "اعرض التوفر اللحظي",
+          "optionLabel": "",
+          "options": "",
+          "times": "09:00|10:30|12:00|14:00|16:00",
+          "dateLabel": "التاريخ",
+          "timeLabel": "الوقت",
+          "actionLabel": "حجز الموعد",
+          "helper": "اختر التاريخ لمعاينة الحجز.",
+          "helperActive": "تم حفظ الحجز في المعاينة.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "options",
+          "title": "اختيار الخدمة",
+          "subtitle": "ابرز العلاجات",
+          "optionLabel": "نوع الخدمة",
+          "options": "جلدية|أسنان|عافية|تشخيص",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "قائمة ما قبل الزيارة",
+          "subtitle": "وضح المتطلبات",
+          "optionLabel": "",
+          "options": "رفع التأمين|إحضار الهوية|تسجيل سريع|تذكيرات",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "اختر العناصر لإظهارها.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "realestate": [
+        {
+          "type": "options",
+          "title": "فلتر العقارات",
+          "subtitle": "تصفية سريعة للمشترين",
+          "optionLabel": "نوع العقار",
+          "options": "شقق|فلل|تجاري|على الخارطة",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "booking",
+          "title": "طلب معاينة",
+          "subtitle": "حدد موعد الزيارة",
+          "optionLabel": "",
+          "options": "",
+          "times": "10:00|12:00|14:30|17:00",
+          "dateLabel": "التاريخ",
+          "timeLabel": "الوقت",
+          "actionLabel": "طلب زيارة",
+          "helper": "اختر التاريخ لمعاينة الطلب.",
+          "helperActive": "تم حفظ الطلب في المعاينة.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "slider",
+          "title": "نطاق الميزانية",
+          "subtitle": "تعديل مستوى المشتري",
+          "optionLabel": "",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "مبدئي",
+            "maxLabel": "فاخر",
+            "priceLabel": "النطاق المتوقع",
+            "basePrice": "500",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "restaurant": [
+        {
+          "type": "booking",
+          "title": "حجز الطاولة",
+          "subtitle": "معاينة الحجز",
+          "optionLabel": "",
+          "options": "",
+          "times": "18:00|19:00|20:30|22:00",
+          "dateLabel": "التاريخ",
+          "timeLabel": "الوقت",
+          "actionLabel": "حجز طاولة",
+          "helper": "اختر الوقت لمعاينة الحجز.",
+          "helperActive": "تم حفظ الحجز في المعاينة.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "options",
+          "title": "أقسام القائمة",
+          "subtitle": "تبديل الفئات",
+          "optionLabel": "الفئة",
+          "options": "تواقيع الشيف|موسمي|نباتي|حلويات",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "وسوم غذائية",
+          "subtitle": "إظهار الخيارات",
+          "optionLabel": "",
+          "options": "خالٍ من الجلوتين|حلال|نباتي|قائمة أطفال",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "اختر الوسوم لإظهارها.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "education": [
+        {
+          "type": "options",
+          "title": "اختيار البرنامج",
+          "subtitle": "معاينة الفلاتر",
+          "optionLabel": "البرنامج",
+          "options": "STEM|إدارة أعمال|تصميم|لغات",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "booking",
+          "title": "حجز يوم مفتوح",
+          "subtitle": "حجز زيارة",
+          "optionLabel": "",
+          "options": "",
+          "times": "09:30|11:00|13:30|16:00",
+          "dateLabel": "التاريخ",
+          "timeLabel": "الوقت",
+          "actionLabel": "حجز مقعد",
+          "helper": "اختر الموعد لمعاينة الحجز.",
+          "helperActive": "تم الحجز في المعاينة.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "متطلبات التسجيل",
+          "subtitle": "وضوح في المتطلبات",
+          "optionLabel": "",
+          "options": "السجل الأكاديمي|صورة الهوية|توصية|مقابلة",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "اختر العناصر لإظهارها.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "startup": [
+        {
+          "type": "options",
+          "title": "اختيار الخطة",
+          "subtitle": "تبديل الباقات",
+          "optionLabel": "الخطة",
+          "options": "بداية|نمو|توسع",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "قائمة التكاملات",
+          "subtitle": "اعرض توافق الأدوات",
+          "optionLabel": "",
+          "options": "Slack|Notion|Stripe|HubSpot",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "اختر التكاملات لإظهارها.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "slider",
+          "title": "تقدير المقاعد",
+          "subtitle": "سعر شهري تقديري",
+          "optionLabel": "",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "فريق صغير",
+            "maxLabel": "فريق كبير",
+            "priceLabel": "الإيراد الشهري",
+            "basePrice": "400",
+            "defaultValue": "2"
+          }
+        }
+      ]
+    },
+    "features": {
+      "feature1": {
+        "label": "قسم",
+        "title": "البطل + الرسالة",
+        "desc": "تموضع واضح ودعوة واحدة مركزة."
+      },
+      "feature2": {
+        "label": "قسم",
+        "title": "إبراز الخدمات",
+        "desc": "ثلاث خدمات مع نتائج ونقاط إثبات."
+      },
+      "feature3": {
+        "label": "قسم",
+        "title": "موثوق به",
+        "desc": "إثبات اجتماعي وإحصاءات أداء."
+      }
+    },
+    "tones": {
+      "confidentLabel": "واثق",
+      "friendlyLabel": "ودود",
+      "premiumLabel": "فاخر",
+      "confident": "رسائل واثقة ومباشرة تركز على النتائج.",
+      "friendly": "رسائل ودودة وقريبة وسهلة الفهم.",
+      "premium": "رسائل فاخرة وراقية وعالية المستوى."
+    },
+    "defaults": {
+      "aboutTitle": "نصمم مواقع عالية الأداء للنمو",
+      "aboutBody": "يساعد {brand} الفرق على إطلاق مواقع حديثة برسائل واضحة وأداء سريع ونمو قابل للقياس.",
+      "servicesIntro": "حزمة خدمات مركّزة للإطلاق السريع والنتائج الواضحة.",
+      "servicesByIndustry": {
+        "retail": [
+          {
+            "title": "كتالوج المنتجات والفلاتر",
+            "desc": "تصنيفات واضحة وفلاتر ذكية لاكتشاف سريع."
+          },
+          {
+            "title": "مزامنة المخزون",
+            "desc": "عرض المخزون لحظياً عبر المتجر والاونلاين."
+          },
+          {
+            "title": "عروض وتحويلات",
+            "desc": "عروض وحزم ودعوات شراء قوية."
+          }
+        ],
+        "clinic": [
+          {
+            "title": "تقويم الحجوزات",
+            "desc": "حجز المواعيد مع تنبيهات تلقائية."
+          },
+          {
+            "title": "الخدمات والأسعار",
+            "desc": "علاجات واضحة مع توفر وأسعار."
+          },
+          {
+            "title": "الثقة والتقييمات",
+            "desc": "بروفايلات الأطباء والشهادات وتجارب المرضى."
+          }
+        ],
+        "realestate": [
+          {
+            "title": "عرض العقارات",
+            "desc": "صور عالية وفلاتر وقوائم قابلة للبحث."
+          },
+          {
+            "title": "تجميع العملاء",
+            "desc": "نماذج طلب زيارة مع أوقات مفضلة."
+          },
+          {
+            "title": "مؤشرات السوق",
+            "desc": "بيانات الحي والعائد وإشارات الثقة."
+          }
+        ],
+        "restaurant": [
+          {
+            "title": "الحجوزات",
+            "desc": "حجز طاولات مع توفر لحظي."
+          },
+          {
+            "title": "قائمة الطعام",
+            "desc": "أطباق مميزة وتصنيفات غذائية."
+          },
+          {
+            "title": "توصيل واستلام",
+            "desc": "روابط الطلب ونوافذ الاستلام ودعم واتساب."
+          }
+        ],
+        "education": [
+          {
+            "title": "كتالوج البرامج",
+            "desc": "دورات وجداول ومخرجات التعلم."
+          },
+          {
+            "title": "مسار التسجيل",
+            "desc": "نماذج التقديم والجداول الزمنية."
+          },
+          {
+            "title": "بوابة أولياء الأمور",
+            "desc": "تحديثات وإعلانات وتقدم الطلاب."
+          }
+        ],
+        "startup": [
+          {
+            "title": "مزايا المنتج",
+            "desc": "ميزات أساسية مع قيمة واضحة."
+          },
+          {
+            "title": "التكاملات",
+            "desc": "واجهات وعمليات وأدوات يعتمد عليها العملاء."
+          },
+          {
+            "title": "دعوة البدء",
+            "desc": "تجربة أو عرض أو قائمة انتظار للتحويل."
+          }
+        ]
+      },
+      "testimonials": [
+        {
+          "name": "ليلى أحمد",
+          "role": "قائدة التسويق",
+          "quote": "تحسّن معدل التحويل خلال الأسبوع الأول من الإطلاق."
+        },
+        {
+          "name": "عمر صالح",
+          "role": "مؤسس",
+          "quote": "حوّل الفريق رؤيتنا إلى موقع حديث وواضح." 
+        }
+      ],
+      "faq": [
+        {
+          "q": "كم يستغرق الإطلاق؟",
+          "a": "عادة بين 2-6 أسابيع حسب التعقيد."
+        },
+        {
+          "q": "هل تدعمون التحديثات؟",
+          "a": "نعم، لدينا باقات للتطوير والمحتوى والنمو." 
+        },
+        {
+          "q": "هل يدعم العربية والإنجليزية؟",
+          "a": "نصمم ثنائي اللغة مع دعم RTL من البداية."
+        }
+      ],
+      "stats": {
+        "stat1": { "label": "المشاريع", "value": "50+" },
+        "stat2": { "label": "مدة الإطلاق", "value": "3-6 أسابيع" },
+        "stat3": { "label": "القطاعات", "value": "6" }
+      },
+      "contact": {
+        "title": "لنصمم موقعك",
+        "body": "شارك أهدافك وسنحدد أفضل تخطيط ونصوص في مكالمة واحدة."
+      },
+      "contactCardTitle": "ماذا بعد",
+      "contactCardBody": "نراجع أهدافك ونبني خطة واضحة ونرسل عرضاً مفصلاً.",
+      "contactFieldName": "الاسم الكامل",
+      "contactFieldEmail": "البريد الإلكتروني",
+      "contactFieldCompany": "الشركة",
+      "contactFieldBudget": "نطاق الميزانية",
+      "contactFieldMessage": "ملخص المشروع"
+    },
+    "industries": {
+      "retail": {
+        "label": "التجزئة",
+        "headline": "نمّ {brand} بموقع تجزئة حديث",
+        "subhead": "تجارة إلكترونية ومزامنة مخزون وصفحات تحويل فعالة."
+      },
+      "clinic": {
+        "label": "العيادات / الصحة",
+        "headline": "موقع هادئ وموثوق لـ {brand}",
+        "subhead": "مواعيد ورحلات مرضى وتصميم واضح."
+      },
+      "realestate": {
+        "label": "العقارات",
+        "headline": "قوائم راقية وتحويل عملاء لـ {brand}",
+        "subhead": "صور عالية الجودة وقوائم ذكية ومتابعة سريعة."
+      },
+      "restaurant": {
+        "label": "المطاعم / الأغذية",
+        "headline": "اجذب الضيوف إلى {brand} بموقع قائمة جريء",
+        "subhead": "قائمة واضحة وحجوزات ودعوات للتوصيل."
+      },
+      "education": {
+        "label": "التعليم",
+        "headline": "موقع جاهز للتسجيل لـ {brand}",
+        "subhead": "برامج ونتائج ومسار واضح للتقديم."
+      },
+      "startup": {
+        "label": "الشركات الناشئة / SaaS",
+        "headline": "أطلق {brand} بموقع منتج جاهز للتحويل",
+        "subhead": "ميزات واضحة وإثبات ودعوات للتجربة."
+      }
+    }
+  },
   "sections": {
     "socialProofTitle": "عملاء وشركاء",
     "servicesTitle": "الخدمات",
