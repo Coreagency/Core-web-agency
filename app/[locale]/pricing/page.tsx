@@ -25,11 +25,13 @@ export default async function PricingPage({
 
   return (
     <SiteShell locale={locale}>
-      <section className="container py-12">
-        <h1 className="text-4xl font-semibold">{t("title")}</h1>
-        <p className="mt-3 text-muted-foreground">{t("description")}</p>
+      <section className="container pb-4 pt-16 md:pb-6 md:pt-20">
+        <div className="max-w-2xl">
+          <h1 className="text-display font-bold tracking-tight">{t("title")}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t("description")}</p>
+        </div>
       </section>
-      <PricingSection />
+      <PricingSection locale={locale} variant="page" />
       <CtaSection locale={locale} />
     </SiteShell>
   );

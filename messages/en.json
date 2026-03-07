@@ -201,6 +201,782 @@
     "whatsapp": "Contact on WhatsApp",
     "bookCall": "Book a call"
   },
+  "demoShowcase": {
+    "builderLabel": "Live demo",
+    "title": "See a real website take shape",
+    "subtitle": "Pick a style and preview how your site could look. This is a simple showcase, not a full builder.",
+    "defaultBrand": "Core Web Agency",
+    "brandLabel": "Brand name",
+    "brandPlaceholder": "Type your brand name",
+    "brandHint": "Change the name to preview how your brand would look.",
+    "chipLayout": "Layout",
+    "chipPalette": "Palette",
+    "chipTypography": "Typography",
+    "chipCTA": "CTA",
+    "navLabel": "Navigation",
+    "previewLabel": "Preview",
+    "previewButton": "Preview",
+    "sectionsLabel": "Sections",
+    "bestForLabel": "Best for",
+    "sections": {
+      "hero": "Hero",
+      "services": "Services",
+      "proof": "Social proof",
+      "cta": "CTA"
+    },
+    "templates": {
+      "studio": {
+        "tag": "Editorial",
+        "name": "Studio",
+        "desc": "Warm, confident layout with bold headlines for {brand}.",
+        "bestFor": "Boutique agencies, portfolios, premium services"
+      },
+      "clinic": {
+        "tag": "Calm",
+        "name": "Clinic",
+        "desc": "Trust-first structure with clear outcomes for {brand}.",
+        "bestFor": "Clinics, health services, appointment-based brands"
+      },
+      "storefront": {
+        "tag": "Commerce",
+        "name": "Storefront",
+        "desc": "Product-forward sections with crisp CTAs for {brand}.",
+        "bestFor": "Retail, restaurants, multi-location businesses"
+      },
+      "realestate": {
+        "tag": "Premium",
+        "name": "Real estate",
+        "desc": "High-end listing layout with clean value storytelling for {brand}.",
+        "bestFor": "Agencies, brokers, property developers"
+      }
+    },
+    "imageAlt": "{brand} preview",
+    "footerNote": "Want this customized? We can swap the brand, copy, and sections in a few hours."
+  },
+  "demoBuilder": {
+    "label": "Demo builder",
+    "title": "Customize a full demo site",
+    "subtitle": "Make quick changes and see a full-page preview update instantly.",
+    "defaultBrand": "Core Web Agency",
+    "brandLabel": "Brand name",
+    "brandPlaceholder": "Type your brand name",
+    "industryLabel": "Industry",
+    "toneLabel": "Tone of voice",
+    "paletteLabel": "Palette",
+    "tipTitle": "Quick tip",
+    "tipBody": "Keep the headline short and focused on outcomes. We can write the final copy together.",
+    "previewBadge": "Full page",
+    "ctaPrimary": "Contact us",
+    "ctaSecondary": "View services",
+    "nextStepTitle": "Ready to personalize more?",
+    "nextStepBody": "We can tailor this demo to your exact offer and visuals.",
+    "imageAlt": "{brand} demo image",
+    "pages": {
+      "home": "Home",
+      "about": "About",
+      "services": "Services",
+      "contact": "Contact"
+    },
+    "labels": {
+      "service": "Service",
+      "serviceDetail": "Service focus",
+      "testimonials": "Client feedback",
+      "faq": "FAQ",
+      "about": "About",
+      "services": "Services",
+      "nextStep": "Next step"
+    },
+    "actions": {
+      "resetServices": "Reset services",
+      "resetAll": "Reset all",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all"
+    },
+    "preview": {
+      "desktop": "Desktop",
+      "mobile": "Mobile"
+    },
+    "servicesInteractive": {
+      "confirmed": "Selected: {date} at {time}",
+      "selected": "Selected: {value}",
+      "count": "Selected {count} items",
+      "level": "Level {level}"
+    },
+    "servicesWidget": {
+      "bookingTitle": "Live booking",
+      "bookingSubtitle": "Let clients pick a time slot",
+      "dateLabel": "Date",
+      "timeLabel": "Time",
+      "times": "09:00|11:00|13:00|15:00|17:00",
+      "bookButton": "Reserve slot",
+      "confirmed": "Selected: {date} at {time}",
+      "pickTime": "Pick a date and time to preview booking",
+      "configTitle": "Service configurator",
+      "configSubtitle": "Select tier and add-ons",
+      "tiers": {
+        "standard": "Standard",
+        "premium": "Premium",
+        "enterprise": "Enterprise"
+      },
+      "addons": {
+        "analytics": "Advanced analytics",
+        "support": "Priority support",
+        "multilang": "Multi-language"
+      },
+      "cartTitle": "Client plan",
+      "noAddons": "No add-ons selected",
+      "total": "Estimated total",
+      "addToPlan": "Add to proposal"
+    },
+    "editorSections": {
+      "hero": "Hero",
+      "about": "About",
+      "services": "Services",
+      "testimonials": "Testimonials",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "fields": {
+      "heroHeadline": "Headline",
+      "heroSubhead": "Subhead",
+      "heroPrimary": "Primary CTA",
+      "heroSecondary": "Secondary CTA",
+      "aboutTitle": "About title",
+      "aboutBody": "About body",
+      "serviceTitle": "Service {number}",
+      "testimonialName": "Testimonial {number}",
+      "faqQuestion": "FAQ {number}",
+      "contactTitle": "Contact title",
+      "contactBody": "Contact body",
+      "contactButton": "Contact button"
+    },
+    "palettes": {
+      "emerald": "Emerald",
+      "amber": "Amber",
+      "sky": "Sky",
+      "slate": "Slate",
+      "pink": "Pink",
+      "purple": "Purple"
+    },
+    "widgets": {
+      "retail": [
+        {
+          "type": "options",
+          "title": "Collection filter",
+          "subtitle": "Preview how shoppers browse",
+          "optionLabel": "Popular collections",
+          "options": "New arrivals|Best sellers|Seasonal|Clearance",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "Small",
+            "maxLabel": "Large",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "input",
+          "title": "Inventory check",
+          "subtitle": "Search by SKU or product",
+          "optionLabel": "Product lookup",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "Check stock",
+          "helper": "Real-time inventory across locations.",
+          "helperActive": "Availability updated for your item.",
+          "placeholder": "Type SKU or product name",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "slider",
+          "title": "Promo builder",
+          "subtitle": "Bundle size and incentive",
+          "optionLabel": "",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "Small bundle",
+            "maxLabel": "Large bundle",
+            "priceLabel": "Estimated uplift",
+            "basePrice": "350",
+            "defaultValue": "3"
+          }
+        }
+      ],
+      "clinic": [
+        {
+          "type": "booking",
+          "title": "Appointment booking",
+          "subtitle": "Showcase real-time availability",
+          "optionLabel": "",
+          "options": "",
+          "times": "09:00|10:30|12:00|14:00|16:00",
+          "dateLabel": "Date",
+          "timeLabel": "Time",
+          "actionLabel": "Book slot",
+          "helper": "Pick a date to preview booking flow.",
+          "helperActive": "Slot reserved in the demo preview.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "options",
+          "title": "Service selector",
+          "subtitle": "Highlight popular treatments",
+          "optionLabel": "Service type",
+          "options": "Dermatology|Dental|Wellness|Diagnostics",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "Pre-visit checklist",
+          "subtitle": "Set expectations clearly",
+          "optionLabel": "",
+          "options": "Upload insurance|Bring ID|Fast check-in|Receive reminders",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "Select items to display in the demo.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "realestate": [
+        {
+          "type": "options",
+          "title": "Listing filters",
+          "subtitle": "Let buyers refine quickly",
+          "optionLabel": "Property type",
+          "options": "Apartments|Villas|Commercial|Off-plan",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "booking",
+          "title": "Tour request",
+          "subtitle": "Schedule a viewing",
+          "optionLabel": "",
+          "options": "",
+          "times": "10:00|12:00|14:30|17:00",
+          "dateLabel": "Date",
+          "timeLabel": "Time",
+          "actionLabel": "Request tour",
+          "helper": "Pick a date to preview tour requests.",
+          "helperActive": "Tour request saved in preview.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "slider",
+          "title": "Budget range",
+          "subtitle": "Adjust buyer fit",
+          "optionLabel": "",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "Starter",
+            "maxLabel": "Luxury",
+            "priceLabel": "Estimated range",
+            "basePrice": "500",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "restaurant": [
+        {
+          "type": "booking",
+          "title": "Table reservation",
+          "subtitle": "Preview booking flow",
+          "optionLabel": "",
+          "options": "",
+          "times": "18:00|19:00|20:30|22:00",
+          "dateLabel": "Date",
+          "timeLabel": "Time",
+          "actionLabel": "Reserve table",
+          "helper": "Choose a time to preview reservations.",
+          "helperActive": "Reservation saved in preview.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "options",
+          "title": "Menu highlights",
+          "subtitle": "Switch featured categories",
+          "optionLabel": "Category",
+          "options": "Chef specials|Seasonal|Vegan|Desserts",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "Dietary filters",
+          "subtitle": "Show special options",
+          "optionLabel": "",
+          "options": "Gluten-free|Halal|Vegan|Kids menu",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "Select tags to display on dishes.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "education": [
+        {
+          "type": "options",
+          "title": "Program selector",
+          "subtitle": "Preview curriculum filters",
+          "optionLabel": "Program",
+          "options": "STEM|Business|Design|Languages",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "booking",
+          "title": "Open day booking",
+          "subtitle": "Reserve campus visits",
+          "optionLabel": "",
+          "options": "",
+          "times": "09:30|11:00|13:30|16:00",
+          "dateLabel": "Date",
+          "timeLabel": "Time",
+          "actionLabel": "Reserve spot",
+          "helper": "Choose a slot to preview bookings.",
+          "helperActive": "Reservation added to preview.",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "Application requirements",
+          "subtitle": "Keep enrollment clear",
+          "optionLabel": "",
+          "options": "Transcript|ID copy|Recommendation|Interview",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "Select items to display.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        }
+      ],
+      "startup": [
+        {
+          "type": "options",
+          "title": "Plan selector",
+          "subtitle": "Switch pricing tiers",
+          "optionLabel": "Plan",
+          "options": "Starter|Growth|Scale",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "checklist",
+          "title": "Integration checklist",
+          "subtitle": "Show stack compatibility",
+          "optionLabel": "",
+          "options": "Slack|Notion|Stripe|HubSpot",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "Select integrations to highlight.",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "",
+            "maxLabel": "",
+            "priceLabel": "",
+            "basePrice": "200",
+            "defaultValue": "2"
+          }
+        },
+        {
+          "type": "slider",
+          "title": "Seat estimator",
+          "subtitle": "Preview monthly pricing",
+          "optionLabel": "",
+          "options": "",
+          "times": "",
+          "dateLabel": "",
+          "timeLabel": "",
+          "actionLabel": "",
+          "helper": "",
+          "helperActive": "",
+          "placeholder": "",
+          "slider": {
+            "min": "1",
+            "max": "5",
+            "minLabel": "Small team",
+            "maxLabel": "Large team",
+            "priceLabel": "Estimated MRR",
+            "basePrice": "400",
+            "defaultValue": "2"
+          }
+        }
+      ]
+    },
+    "features": {
+      "feature1": {
+        "label": "Section",
+        "title": "Hero + messaging",
+        "desc": "Clear positioning and a single focused CTA."
+      },
+      "feature2": {
+        "label": "Section",
+        "title": "Service highlights",
+        "desc": "Three offers with outcomes and proof points."
+      },
+      "feature3": {
+        "label": "Section",
+        "title": "Trusted by",
+        "desc": "Social proof and performance stats."
+      }
+    },
+    "tones": {
+      "confidentLabel": "Confident",
+      "friendlyLabel": "Friendly",
+      "premiumLabel": "Premium",
+      "confident": "Confident, direct, and outcome-focused messaging.",
+      "friendly": "Friendly, approachable, and helpful messaging.",
+      "premium": "Premium, refined, and high-end messaging."
+    },
+    "defaults": {
+      "aboutTitle": "We design high-performing sites for growth",
+      "aboutBody": "{brand} helps teams launch modern websites with clear messaging, fast performance, and measurable growth.",
+      "servicesIntro": "A compact service stack tailored for fast launches and measurable outcomes.",
+      "servicesByIndustry": {
+        "retail": [
+          {
+            "title": "Product catalog + filters",
+            "desc": "Organized collections, smart filters, and fast product discovery."
+          },
+          {
+            "title": "Inventory sync",
+            "desc": "Live stock visibility across online and store locations."
+          },
+          {
+            "title": "Promo + conversion",
+            "desc": "Bundles, offers, and checkout CTAs tuned for sales."
+          }
+        ],
+        "clinic": [
+          {
+            "title": "Booking calendar",
+            "desc": "Client scheduling with time slots and automated reminders."
+          },
+          {
+            "title": "Services + pricing",
+            "desc": "Clear treatment overview with availability and fees."
+          },
+          {
+            "title": "Trust + reviews",
+            "desc": "Doctor profiles, credentials, and patient testimonials."
+          }
+        ],
+        "realestate": [
+          {
+            "title": "Listings showcase",
+            "desc": "High-end gallery, filters, and map-ready listings."
+          },
+          {
+            "title": "Lead capture",
+            "desc": "Property inquiry forms with preferred viewing times."
+          },
+          {
+            "title": "Market insights",
+            "desc": "Neighborhood data, ROI highlights, and trust signals."
+          }
+        ],
+        "restaurant": [
+          {
+            "title": "Reservations",
+            "desc": "Table booking with real-time availability."
+          },
+          {
+            "title": "Menu highlights",
+            "desc": "Signature dishes, dietary tags, and seasonal specials."
+          },
+          {
+            "title": "Delivery + pickup",
+            "desc": "Order links, pickup windows, and WhatsApp support."
+          }
+        ],
+        "education": [
+          {
+            "title": "Program catalog",
+            "desc": "Courses, schedules, and learning outcomes."
+          },
+          {
+            "title": "Enrollment flow",
+            "desc": "Application forms and admissions timelines."
+          },
+          {
+            "title": "Parent portal",
+            "desc": "Updates, announcements, and student progress."
+          }
+        ],
+        "startup": [
+          {
+            "title": "Feature stack",
+            "desc": "Core features with value-driven highlights."
+          },
+          {
+            "title": "Integrations",
+            "desc": "APIs, workflows, and tools your users rely on."
+          },
+          {
+            "title": "Onboarding CTA",
+            "desc": "Trial, demo, or waitlist conversion flows."
+          }
+        ]
+      },
+      "testimonials": [
+        {
+          "name": "Layla Ahmed",
+          "role": "Marketing lead",
+          "quote": "Our conversion rate improved within the first week of launch."
+        },
+        {
+          "name": "Omar Saleh",
+          "role": "Founder",
+          "quote": "The team translated our vision into a clean, modern website." 
+        }
+      ],
+      "faq": [
+        {
+          "q": "How fast can we launch?",
+          "a": "Typical delivery is 2-6 weeks depending on complexity."
+        },
+        {
+          "q": "Do you support ongoing updates?",
+          "a": "Yes, we offer retainers for iteration, content, and growth." 
+        },
+        {
+          "q": "Will this work in Arabic and English?",
+          "a": "We design with bilingual layouts and RTL support from day one."
+        }
+      ],
+      "stats": {
+        "stat1": { "label": "Projects", "value": "50+" },
+        "stat2": { "label": "Avg launch", "value": "3-6 weeks" },
+        "stat3": { "label": "Industries", "value": "6" }
+      },
+      "contact": {
+        "title": "Let’s build your site",
+        "body": "Share your goals and we’ll map the best layout and copy in one call."
+      },
+      "contactCardTitle": "What happens next",
+      "contactCardBody": "We review your goals, build a tailored plan, and share a clear proposal.",
+      "contactFieldName": "Full name",
+      "contactFieldEmail": "Email address",
+      "contactFieldCompany": "Company",
+      "contactFieldBudget": "Budget range",
+      "contactFieldMessage": "Project summary"
+    },
+    "industries": {
+      "retail": {
+        "label": "Retail",
+        "headline": "Grow {brand} with a modern retail site",
+        "subhead": "E-commerce, inventory sync, and conversion-focused pages."
+      },
+      "clinic": {
+        "label": "Clinic / Healthcare",
+        "headline": "A calm, trusted clinic site for {brand}",
+        "subhead": "Appointments, patient journeys, and clarity-first design."
+      },
+      "realestate": {
+        "label": "Real estate",
+        "headline": "Premium listings and lead capture for {brand}",
+        "subhead": "High-end visuals, smart listings, and fast follow-ups."
+      },
+      "restaurant": {
+        "label": "Restaurant / F&B",
+        "headline": "Bring diners to {brand} with a bold menu site",
+        "subhead": "Menu highlights, reservations, and delivery CTAs."
+      },
+      "education": {
+        "label": "Education",
+        "headline": "An enrollment-ready site for {brand}",
+        "subhead": "Programs, outcomes, and a clear path to apply."
+      },
+      "startup": {
+        "label": "Startup / SaaS",
+        "headline": "Launch {brand} with a conversion-ready product site",
+        "subhead": "Feature highlights, proof, and onboarding CTAs."
+      }
+    }
+  },
   "sections": {
     "socialProofTitle": "Clients and partners",
     "servicesTitle": "Services",
@@ -233,19 +1009,23 @@
       "starter": {
         "name": "Starter",
         "price": "$1,500",
-        "desc": "Landing page and conversion setup for early-stage teams."
+        "desc": "Landing page and conversion setup for early-stage teams.",
+        "features": "1–2 page site|Lead form & basic analytics|Mobile responsive|Up to 2 revisions"
       },
       "growth": {
         "name": "Growth",
         "price": "$3,500",
-        "desc": "Multi-page website and lead automation for scaling businesses."
+        "desc": "Multi-page website and lead automation for scaling businesses.",
+        "features": "Up to 5 pages|Booking or contact automation|SEO basics|Analytics dashboard|Up to 4 revisions"
       },
       "scale": {
         "name": "Scale",
         "price": "$6,500",
-        "desc": "Advanced web app experience with dashboards and integrations."
+        "desc": "Advanced web app experience with dashboards and integrations.",
+        "features": "Full web app or dashboard|Integrations (CRM, payments)|Custom features|Dedicated support|Unlimited revisions"
       }
     },
+    "mostPopular": "Most popular",
     "faqItems": {
       "q1": {
         "q": "How quickly can we launch?",
@@ -293,11 +1073,14 @@
   },
   "pricingPage": {
     "title": "Pricing",
-    "description": "Choose a package and customize it to your goals."
+    "description": "Choose a package and customize it to your goals.",
+    "intro": "All packages include a free discovery call, clear scope, and transparent timeline.",
+    "from": "From"
   },
   "caseStudiesPage": {
     "title": "Case studies",
-    "description": "Real outcomes from product and growth engagements."
+    "description": "Real outcomes from product and growth engagements.",
+    "empty": "No case studies published yet. Check back soon."
   },
   "caseStudyDetail": {
     "challengeTitle": "Challenge",
@@ -310,6 +1093,8 @@
     "title": "Contact us",
     "description": "Tell us about your project and we will get back to you shortly.",
     "replyExpectation": "We reply within 24 hours. Free 15‑min discovery call to align on goals and next steps.",
+    "preferBook": "Prefer to book a call?",
+    "bookLink": "Book a call",
     "dataNote": "We use your details only to respond to your request and will not share them with third parties.",
     "name": "Name",
     "email": "Email",
@@ -498,7 +1283,15 @@
   "bookPage": {
     "title": "Book a discovery call",
     "description": "Pick a time that works for your team and we will discuss goals, scope, and next steps.",
-    "fallback": "Set NEXT_PUBLIC_CALENDLY_URL to display your booking widget."
+    "note": "Free 15‑min call. No commitment.",
+    "expectTitle": "What to expect",
+    "expect1": "15‑minute call to align on your goals and timeline.",
+    "expect2": "Clear next steps and a proposal tailored to your needs.",
+    "expect3": "No pressure—we explore fit before any commitment.",
+    "preferEmail": "Prefer to email?",
+    "contactLink": "Contact us",
+    "fallback": "Booking is being set up. In the meantime, you can reach us directly.",
+    "fallbackCta": "Contact us instead"
   },
   "contentPage": {
     "title": "Content management",

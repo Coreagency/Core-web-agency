@@ -43,7 +43,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased min-h-screen overflow-x-hidden;
     font-size: var(--text-body);
     line-height: var(--leading-body);
   }

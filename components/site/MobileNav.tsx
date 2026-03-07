@@ -27,7 +27,7 @@ export function MobileNav({ locale, navItems, solutionLinks = [] }: MobileNavPro
         size="icon"
         aria-label={t("nav.menu")}
         onClick={() => setOpen(true)}
-        className="h-9 w-9"
+        className="h-9 w-9 rounded-lg"
       >
         <Menu className="h-5 w-5" />
       </Button>
@@ -52,7 +52,7 @@ export function MobileNav({ locale, navItems, solutionLinks = [] }: MobileNavPro
                 size="icon"
                 aria-label={t("nav.closeMenu")}
                 onClick={() => setOpen(false)}
-                className="h-9 w-9"
+                className="h-9 w-9 rounded-lg"
               >
                 <X className="h-5 w-5" />
               </Button>
@@ -94,7 +94,7 @@ export function MobileNav({ locale, navItems, solutionLinks = [] }: MobileNavPro
                     {t("common.bookCall")}
                   </TrackedLink>
                 </Button>
-                <Button asChild className="w-full justify-center">
+                <Button asChild className="w-full justify-center rounded-xl font-semibold">
                   <Link href={`/${locale}/auth`} onClick={() => setOpen(false)}>
                     {t("nav.auth")}
                   </Link>
