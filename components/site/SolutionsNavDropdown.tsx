@@ -27,7 +27,7 @@ export function SolutionsNavDropdown({ locale }: { locale: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-foreground">
+        <Button variant="ghost" size="sm" className="gap-1 rounded-lg text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground">
           {t("solutions")}
           <ChevronDown className="h-4 w-4 rtl:rotate-180" />
         </Button>

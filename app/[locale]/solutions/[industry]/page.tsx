@@ -3,10 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
+import { AlertCircle, ChevronLeft, ChevronRight, Lightbulb } from "lucide-react";
+
 import { SiteShell } from "@/components/site/SiteShell";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ChevronRight } from "lucide-react";
+import { CtaSection } from "@/components/site/MarketingSections";
 import { locales } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 
 const INDUSTRIES = ["retail", "clinics", "real-estate", "startups", "food-beverage", "education"] as const;
 const INDUSTRY_TO_KEY: Record<(typeof INDUSTRIES)[number], string> = {
@@ -60,48 +64,79 @@ export default async function SolutionIndustryPage({
 
   return (
     <SiteShell locale={locale}>
-      <article className="container py-16 md:py-24">
-        <p className="text-sm font-medium text-muted-foreground">
-          {t(`${key}.description`)}
-        </p>
-        <h1 className="mt-4 text-start text-section-title font-bold">
-          {t(`${key}.title`)}
-        </h1>
-        <div className="mt-12 grid gap-12 md:grid-cols-2">
-          <div className="text-start">
-            <h2 className="text-subsection font-semibold">
-              {t("problemLabel")}
-            </h2>
-            <p className="mt-2 max-w-read leading-relaxed text-muted-foreground">
-              {t(`${key}.problem`)}
-            </p>
-          </div>
-          <div className="text-start">
-            <h2 className="text-subsection font-semibold">
-              {t("solutionLabel")}
-            </h2>
-            <p className="mt-2 max-w-read leading-relaxed text-muted-foreground">
-              {t(`${key}.solution`)}
-            </p>
-          </div>
+      {/* Hero */}
+      <section className="container pb-6 pt-16 md:pb-8 md:pt-20">
+        <Link
+          href={`/${locale}`}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ChevronLeft className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
+          {tCommon("brand")}
+        </Link>
+        <div className="mt-6 max-w-2xl">
+          <h1 className="text-display font-bold tracking-tight">{t(`${key}.title`)}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            {t(`${key}.description`)}
+          </p>
         </div>
-        <div className="mt-14 flex flex-wrap gap-4">
-          <Button asChild size="lg">
-            <Link href={`/${locale}/contact`} className="inline-flex items-center gap-1">
+      </section>
+
+      {/* Challenge & Solution cards */}
+      <section className="container pb-16 md:pb-20">
+        <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
+          <Card
+            className={cn(
+              "animate-fade-in overflow-hidden rounded-2xl border-2 shadow-lg transition-all duration-300 hover:shadow-xl",
+              "ring-2 ring-primary/10 hover:ring-primary/20"
+            )}
+          >
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-subsection font-semibold text-foreground">
+                <AlertCircle className="size-5 shrink-0 text-primary" aria-hidden />
+                {t("problemLabel")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="max-w-read leading-relaxed text-muted-foreground">
+                {t(`${key}.problem`)}
+              </p>
+            </CardContent>
+          </Card>
+          <Card
+            className={cn(
+              "animate-fade-in overflow-hidden rounded-2xl border-2 shadow-lg transition-all duration-300 hover:shadow-xl",
+              "ring-2 ring-primary/10 hover:ring-primary/20 [animation-delay:100ms]"
+            )}
+          >
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-subsection font-semibold text-foreground">
+                <Lightbulb className="size-5 shrink-0 text-primary" aria-hidden />
+                {t("solutionLabel")}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="max-w-read leading-relaxed text-muted-foreground">
+                {t(`${key}.solution`)}
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* CTAs */}
+        <div className="mt-12 flex flex-wrap gap-4">
+          <Button asChild size="lg" className="rounded-xl font-semibold">
+            <Link href={`/${locale}/contact`} className="inline-flex items-center gap-1.5">
               {t(`${key}.cta`)}
-              <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+              <ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
             </Link>
           </Button>
-          <Button asChild variant="outline" size="lg">
+          <Button asChild variant="outline" size="lg" className="rounded-xl font-semibold">
             <Link href={`/${locale}/book`}>{tCommon("bookCall")}</Link>
           </Button>
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">
-          <Link href={`/${locale}`} className="inline-flex items-center gap-1 hover:text-foreground">
-            <span className="rtl:rotate-180">←</span> {tCommon("brand")}
-          </Link>
-        </p>
-      </article>
+      </section>
+
+      <CtaSection locale={locale} />
     </SiteShell>
   );
 }

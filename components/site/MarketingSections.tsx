@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import type { Service, Testimonial } from "@/lib/supabase/types";
 
 export function SocialProof() {
@@ -52,23 +54,83 @@ export function ServicesSection({ services }: { services: Service[] }) {
   );
 }
 
-export function PricingSection() {
+export function PricingSection({ locale, variant = "default" }: { locale: string; variant?: "default" | "page" }) {
   const t = useTranslations();
+  const tPage = useTranslations("pricingPage");
   const plans = ["starter", "growth", "scale"] as const;
+  const popularPlan = "growth";
+
   return (
-    <section className="container py-20 md:py-24 lg:py-section-lg">
-      <h2 className="text-section-title font-bold">{t("sections.pricingTitle")}</h2>
-      <ul className="mt-10 space-y-6">
-        {plans.map((plan) => (
-          <li key={plan} className="flex flex-col gap-2 border-b border-border pb-6 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-subsection font-semibold">{t(`marketing.pricingItems.${plan}.name`)} — {t(`marketing.pricingItems.${plan}.price`)}</p>
-              <p className="mt-1 max-w-read text-sm leading-relaxed text-muted-foreground">{t(`marketing.pricingItems.${plan}.desc`)}</p>
-            </div>
-            <Button variant="outline" size="sm" className="w-fit shrink-0">{t("common.learnMore")}</Button>
-          </li>
-        ))}
-      </ul>
+    <section className={cn("container py-14 md:py-20 lg:py-section-lg", variant === "page" && "pt-4 md:pt-6")}>
+      {variant === "page" && (
+        <p className="mb-12 max-w-2xl text-base leading-relaxed text-muted-foreground">{tPage("intro")}</p>
+      )}
+      {variant === "default" && (
+        <h2 className="text-section-title font-bold">{t("sections.pricingTitle")}</h2>
+      )}
+      <div className={cn("grid gap-8 grid-cols-1 lg:grid-cols-3", variant === "default" ? "mt-10" : "")}>
+        {plans.map((plan) => {
+          const featuresStr = t(`marketing.pricingItems.${plan}.features`);
+          const features = featuresStr?.split("|").filter(Boolean) ?? [];
+          const isPopular = plan === popularPlan;
+
+          return (
+            <Card
+              key={plan}
+              className={cn(
+                "relative flex flex-col transition-all duration-300 hover:shadow-lg",
+                "rounded-2xl border-2 shadow-md overflow-visible",
+                isPopular
+                  ? "border-primary bg-primary/5 shadow-xl ring-2 ring-primary/20"
+                  : "border-border hover:border-primary/30"
+              )}
+            >
+              {isPopular && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1 text-xs font-semibold text-primary-foreground shadow-sm">
+                  {t("marketing.mostPopular")}
+                </span>
+              )}
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg font-semibold tracking-tight text-foreground">
+                  {t(`marketing.pricingItems.${plan}.name`)}
+                </CardTitle>
+                <div className="mt-3">
+                  <span className="text-sm font-medium text-muted-foreground">{t("pricingPage.from")}</span>
+                  <span className="block text-3xl font-bold tracking-tight text-foreground">{t(`marketing.pricingItems.${plan}.price`)}</span>
+                </div>
+                <CardDescription className="mt-3 text-sm leading-relaxed">{t(`marketing.pricingItems.${plan}.desc`)}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-1 flex-col gap-6 pt-0">
+                {features.length > 0 && (
+                  <ul className="space-y-3 text-sm text-foreground/90">
+                    {features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <span className="mt-0.5 shrink-0 rounded-full bg-primary/15 p-0.5" aria-hidden>
+                          <Check className="size-3.5 text-primary" strokeWidth={2.5} />
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Button
+                  asChild
+                  size="lg"
+                  className={cn(
+                    "mt-auto w-full rounded-xl font-semibold transition-all",
+                    isPopular
+                      ? "bg-primary text-primary-foreground shadow-md hover:bg-primary/90 hover:shadow-lg"
+                      : "border-2"
+                  )}
+                  variant={isPopular ? "default" : "outline"}
+                >
+                  <Link href={`/${locale}/contact?plan=${plan}`}>{t("common.bookCall")}</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
     </section>
   );
 }

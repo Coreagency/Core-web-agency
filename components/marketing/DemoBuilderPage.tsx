@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ChevronDown, Globe, Monitor, Smartphone, RotateCcw, ChevronsDownUp, ChevronsUpDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -78,17 +79,53 @@ const PALETTES = {
     softBorder: "border-slate-200/70",
     highlight: "bg-slate-100/60",
     heroBg: "bg-slate-100/60"
+  },
+  pink: {
+    accent: "text-pink-700",
+    button: "bg-pink-600 text-white",
+    badge: "bg-pink-100 text-pink-800 border-pink-200",
+    softBg: "bg-pink-50",
+    softBorder: "border-pink-200/70",
+    highlight: "bg-pink-100/60",
+    heroBg: "bg-pink-100/60"
+  },
+  purple: {
+    accent: "text-purple-700",
+    button: "bg-purple-700 text-white",
+    badge: "bg-purple-100 text-purple-800 border-purple-200",
+    softBg: "bg-purple-50",
+    softBorder: "border-purple-200/70",
+    highlight: "bg-purple-100/60",
+    heroBg: "bg-purple-100/60"
   }
 } as const;
 
 type TemplateKey = keyof typeof TEMPLATE_DATA;
 type PaletteKey = keyof typeof PALETTES;
 
+const PALETTE_SWATCHES: { key: PaletteKey; color: string; labelKey: string }[] = [
+  { key: "emerald", color: "#059669", labelKey: "palettes.emerald" },
+  { key: "amber", color: "#b45309", labelKey: "palettes.amber" },
+  { key: "sky", color: "#0284c7", labelKey: "palettes.sky" },
+  { key: "slate", color: "#475569", labelKey: "palettes.slate" },
+  { key: "pink", color: "#db2777", labelKey: "palettes.pink" },
+  { key: "purple", color: "#7c3aed", labelKey: "palettes.purple" }
+];
+
 export function DemoBuilderPage({ locale }: { locale: string }) {
   const t = useTranslations("demoBuilder");
   const searchParams = useSearchParams();
   const templateParam = (searchParams.get("template") || "studio") as TemplateKey;
   const [activePage, setActivePage] = useState("home");
+  const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
+    hero: true,
+    about: false,
+    services: false,
+    testimonials: false,
+    faq: false,
+    contact: false
+  });
   const [brand, setBrand] = useState(t("defaultBrand"));
   const [industry, setIndustry] = useState("retail");
   const [tone, setTone] = useState("confident");
@@ -109,7 +146,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
   const [heroPrimary, setHeroPrimary] = useState(t("ctaPrimary"));
   const [heroSecondary, setHeroSecondary] = useState(t("ctaSecondary"));
   const [aboutTitle, setAboutTitle] = useState(t("defaults.aboutTitle"));
-  const [aboutBody, setAboutBody] = useState(t("defaults.aboutBody"));
+  const [aboutBody, setAboutBody] = useState(() => t("defaults.aboutBody", { brand: t("defaultBrand") }));
   const [services, setServices] = useState(() => getIndustryServices(t, industry));
   const [activeServiceIndex, setActiveServiceIndex] = useState(0);
   const [bookingDate, setBookingDate] = useState("");
@@ -192,19 +229,74 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
     setBookingTime(widgetConfig.times?.[0] ?? "09:00");
   }, [widgetConfig]);
 
+  const toggleSection = (key: string) =>
+    setOpenSections((prev) => ({ ...prev, [key]: !prev[key] }));
+
+  const expandAllSections = () =>
+    setOpenSections({ hero: true, about: true, services: true, testimonials: true, faq: true, contact: true });
+  const collapseAllSections = () =>
+    setOpenSections({ hero: false, about: false, services: false, testimonials: false, faq: false, contact: false });
+
+  const resetAll = () => {
+    setBrand(t("defaultBrand"));
+    setIndustry("retail");
+    setTone("confident");
+    setPalette("emerald");
+    setHeroPrimary(t("ctaPrimary"));
+    setHeroSecondary(t("ctaSecondary"));
+    setAboutTitle(t("defaults.aboutTitle"));
+    setAboutBody(t("defaults.aboutBody", { brand }));
+    setServices(getIndustryServices(t, "retail"));
+    setActiveServiceIndex(0);
+    setBookingDate("");
+    setBookingTime("09:00");
+    setSelectedOption("");
+    setCheckedOptions([]);
+    setSliderValue(2);
+    setInputValue("");
+    setTestimonials([
+      { name: t("defaults.testimonials.0.name"), role: t("defaults.testimonials.0.role"), quote: t("defaults.testimonials.0.quote") },
+      { name: t("defaults.testimonials.1.name"), role: t("defaults.testimonials.1.role"), quote: t("defaults.testimonials.1.quote") }
+    ]);
+    setFaqs([
+      { q: t("defaults.faq.0.q"), a: t("defaults.faq.0.a") },
+      { q: t("defaults.faq.1.q"), a: t("defaults.faq.1.a") },
+      { q: t("defaults.faq.2.q"), a: t("defaults.faq.2.a") }
+    ]);
+    setContactTitle(t("defaults.contact.title"));
+    setContactBody(t("defaults.contact.body"));
+    setContactButton(t("ctaPrimary"));
+    setActivePage("home");
+    setOpenSections({ hero: true, about: false, services: false, testimonials: false, faq: false, contact: false });
+  };
+
   return (
-    <div className="container py-12 md:py-16">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,360px)_1fr]">
-        <div className="space-y-6">
+    <div className="container py-12 md:py-16 bg-gradient-to-b from-muted/40 via-muted/15 to-transparent">
+      <div className="grid gap-12 lg:gap-16 lg:grid-cols-[minmax(0,360px)_1fr]">
+        <div className="space-y-6 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               {t("label")}
             </p>
-            <h1 className="mt-2 text-2xl font-semibold md:text-3xl">{t("title")}</h1>
-            <p className="mt-3 text-sm text-muted-foreground">{t("subtitle")}</p>
+            <h1 className="mt-3 text-display font-bold tracking-tight">{t("title")}</h1>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t("subtitle")}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" onClick={resetAll} className="gap-1.5">
+                <RotateCcw className="h-4 w-4" />
+                {t("actions.resetAll")}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={expandAllSections} className="gap-1.5">
+                <ChevronsDownUp className="h-4 w-4" />
+                {t("actions.expandAll")}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={collapseAllSections} className="gap-1.5">
+                <ChevronsUpDown className="h-4 w-4" />
+                {t("actions.collapseAll")}
+              </Button>
+            </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border bg-background p-4">
+          <div className="space-y-4 rounded-2xl border bg-background p-5 shadow-sm">
             <div className="space-y-2">
               <Label htmlFor="builder-brand">{t("brandLabel")}</Label>
               <Input
@@ -220,7 +312,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 id="builder-industry"
                 value={industry}
                 onChange={(event) => setIndustry(event.target.value)}
-                className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+                className="h-10 w-full rounded-lg border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <option value="retail">{t("industries.retail.label")}</option>
                 <option value="clinic">{t("industries.clinic.label")}</option>
@@ -236,7 +328,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 id="builder-tone"
                 value={tone}
                 onChange={(event) => setTone(event.target.value)}
-                className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+                className="h-10 w-full rounded-lg border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <option value="confident">{t("tones.confidentLabel")}</option>
                 <option value="friendly">{t("tones.friendlyLabel")}</option>
@@ -244,23 +336,43 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
               </select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="builder-palette">{t("paletteLabel")}</Label>
-              <select
-                id="builder-palette"
-                value={palette}
-                onChange={(event) => setPalette(event.target.value as PaletteKey)}
-                className="h-10 w-full rounded-md border bg-background px-3 text-sm"
-              >
-                <option value="emerald">{t("palettes.emerald")}</option>
-                <option value="amber">{t("palettes.amber")}</option>
-                <option value="sky">{t("palettes.sky")}</option>
-                <option value="slate">{t("palettes.slate")}</option>
-              </select>
+              <Label>{t("paletteLabel")}</Label>
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t("paletteLabel")}>
+                {PALETTE_SWATCHES.map(({ key, color, labelKey }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setPalette(key)}
+                    title={t(labelKey)}
+                    className={cn(
+                      "flex h-9 w-9 items-center justify-center rounded-lg border-2 transition-all hover:scale-105",
+                      palette === key
+                        ? "border-foreground ring-2 ring-ring ring-offset-2 ring-offset-background"
+                        : "border-border hover:border-muted-foreground/50"
+                    )}
+                  >
+                    <span
+                      className="h-5 w-5 rounded-md"
+                      style={{ backgroundColor: color }}
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="space-y-4 rounded-xl border bg-background p-4">
-            <h2 className="text-sm font-semibold">{t("editorSections.hero")}</h2>
+          <div className="rounded-2xl border bg-background shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => toggleSection("hero")}
+              className="flex w-full items-center justify-between p-5 text-start hover:bg-muted/30 transition-colors"
+              aria-expanded={openSections.hero}
+            >
+              <h2 className="text-base font-semibold tracking-tight">{t("editorSections.hero")}</h2>
+              <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", openSections.hero && "rotate-180")} />
+            </button>
+            {openSections.hero && (
+            <div className="space-y-4 border-t px-5 pb-5 pt-2">
             <div className="space-y-2">
               <Label htmlFor="hero-headline">{t("fields.heroHeadline")}</Label>
               <Input
@@ -295,10 +407,22 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 />
               </div>
             </div>
+            </div>
+            )}
           </div>
 
-          <div className="space-y-4 rounded-xl border bg-background p-4">
-            <h2 className="text-sm font-semibold">{t("editorSections.about")}</h2>
+          <div className="rounded-2xl border bg-background shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => toggleSection("about")}
+              className="flex w-full items-center justify-between p-5 text-start hover:bg-muted/30 transition-colors"
+              aria-expanded={openSections.about}
+            >
+              <h2 className="text-base font-semibold tracking-tight">{t("editorSections.about")}</h2>
+              <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", openSections.about && "rotate-180")} />
+            </button>
+            {openSections.about && (
+            <div className="space-y-4 border-t px-5 pb-5 pt-2">
             <div className="space-y-2">
               <Label htmlFor="about-title">{t("fields.aboutTitle")}</Label>
               <Input
@@ -315,10 +439,22 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 onChange={(event) => setAboutBody(event.target.value)}
               />
             </div>
+            </div>
+            )}
           </div>
 
-          <div className="space-y-4 rounded-xl border bg-background p-4">
-            <h2 className="text-sm font-semibold">{t("editorSections.services")}</h2>
+          <div className="rounded-2xl border bg-background shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => toggleSection("services")}
+              className="flex w-full items-center justify-between p-5 text-start hover:bg-muted/30 transition-colors"
+              aria-expanded={openSections.services}
+            >
+              <h2 className="text-base font-semibold tracking-tight">{t("editorSections.services")}</h2>
+              <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", openSections.services && "rotate-180")} />
+            </button>
+            {openSections.services && (
+            <div className="space-y-4 border-t px-5 pb-5 pt-2">
             {services.map((service, index) => (
               <div key={index} className="space-y-2">
                 <Label htmlFor={`service-title-${index}`}>{t("fields.serviceTitle", { number: index + 1 })}</Label>
@@ -341,10 +477,22 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 />
               </div>
             ))}
+            </div>
+            )}
           </div>
 
-          <div className="space-y-4 rounded-xl border bg-background p-4">
-            <h2 className="text-sm font-semibold">{t("editorSections.testimonials")}</h2>
+          <div className="rounded-2xl border bg-background shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => toggleSection("testimonials")}
+              className="flex w-full items-center justify-between p-5 text-start hover:bg-muted/30 transition-colors"
+              aria-expanded={openSections.testimonials}
+            >
+              <h2 className="text-base font-semibold tracking-tight">{t("editorSections.testimonials")}</h2>
+              <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", openSections.testimonials && "rotate-180")} />
+            </button>
+            {openSections.testimonials && (
+            <div className="space-y-4 border-t px-5 pb-5 pt-2">
             {testimonials.map((item, index) => (
               <div key={index} className="space-y-2">
                 <Label htmlFor={`testimonial-name-${index}`}>{t("fields.testimonialName", { number: index + 1 })}</Label>
@@ -375,10 +523,22 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 />
               </div>
             ))}
+            </div>
+            )}
           </div>
 
-          <div className="space-y-4 rounded-xl border bg-background p-4">
-            <h2 className="text-sm font-semibold">{t("editorSections.faq")}</h2>
+          <div className="rounded-2xl border bg-background shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => toggleSection("faq")}
+              className="flex w-full items-center justify-between p-5 text-start hover:bg-muted/30 transition-colors"
+              aria-expanded={openSections.faq}
+            >
+              <h2 className="text-base font-semibold tracking-tight">{t("editorSections.faq")}</h2>
+              <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", openSections.faq && "rotate-180")} />
+            </button>
+            {openSections.faq && (
+            <div className="space-y-4 border-t px-5 pb-5 pt-2">
             {faqs.map((item, index) => (
               <div key={index} className="space-y-2">
                 <Label htmlFor={`faq-q-${index}`}>{t("fields.faqQuestion", { number: index + 1 })}</Label>
@@ -401,10 +561,22 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 />
               </div>
             ))}
+            </div>
+            )}
           </div>
 
-          <div className="space-y-4 rounded-xl border bg-background p-4">
-            <h2 className="text-sm font-semibold">{t("editorSections.contact")}</h2>
+          <div className="rounded-2xl border bg-background shadow-sm overflow-hidden">
+            <button
+              type="button"
+              onClick={() => toggleSection("contact")}
+              className="flex w-full items-center justify-between p-5 text-start hover:bg-muted/30 transition-colors"
+              aria-expanded={openSections.contact}
+            >
+              <h2 className="text-base font-semibold tracking-tight">{t("editorSections.contact")}</h2>
+              <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", openSections.contact && "rotate-180")} />
+            </button>
+            {openSections.contact && (
+            <div className="space-y-4 border-t px-5 pb-5 pt-2">
             <div className="space-y-2">
               <Label htmlFor="contact-title">{t("fields.contactTitle")}</Label>
               <Input
@@ -429,20 +601,58 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 onChange={(event) => setContactButton(event.target.value)}
               />
             </div>
+            </div>
+            )}
           </div>
 
-          <div className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
-            <p className="font-medium text-foreground">{t("tipTitle")}</p>
-            <p className="mt-2">{t("tipBody")}</p>
+          <div className="rounded-2xl border border-s-4 border-s-primary/30 bg-primary/5 p-5 text-sm text-muted-foreground shadow-sm">
+            <p className="font-semibold text-foreground">{t("tipTitle")}</p>
+            <p className="mt-2 leading-relaxed">{t("tipBody")}</p>
           </div>
         </div>
 
-        <div className={cn("rounded-2xl border bg-card shadow-sm", paletteStyles.softBorder)}>
+        <div className={cn("overflow-hidden rounded-3xl border bg-card shadow-xl transition-all duration-300", paletteStyles.softBorder, previewMode === "mobile" && "max-w-[400px] mx-auto")}>
+          <div className="flex items-center gap-3 border-b bg-muted/50 px-4 py-3">
+            <div className="flex gap-1.5">
+              <span className="h-3 w-3 rounded-full bg-red-400/80" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+              <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
+            </div>
+            <div className="flex flex-1 items-center gap-2 rounded-lg border bg-background/80 px-3 py-2 text-xs text-muted-foreground">
+              <Globe className="h-3.5 w-3.5 shrink-0" />
+              <span>{previewBrand.toLowerCase().replace(/\s+/g, "-")}.demo</span>
+            </div>
+            <div className="flex rounded-lg border bg-background/80 p-0.5">
+              <button
+                type="button"
+                onClick={() => setPreviewMode("desktop")}
+                title={t("preview.desktop")}
+                className={cn(
+                  "rounded-md p-1.5 transition-colors",
+                  previewMode === "desktop" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <Monitor className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode("mobile")}
+                title={t("preview.mobile")}
+                className={cn(
+                  "rounded-md p-1.5 transition-colors",
+                  previewMode === "mobile" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <Smartphone className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
           <div
             className={cn(
-              "flex flex-wrap items-center justify-between gap-4 border-b px-6 py-4",
+              "flex flex-wrap items-center justify-between gap-4 border-b px-4 py-4 sm:px-6 sm:py-5",
               paletteStyles.softBorder,
-              paletteStyles.softBg
+              paletteStyles.softBg,
+              previewMode === "mobile" && "px-4 py-3"
             )}
           >
             <div className="flex items-center gap-3">
@@ -451,17 +661,21 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
               </span>
               <span className="text-sm font-semibold text-foreground">{previewBrand}</span>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className={cn(
+                "flex gap-2",
+                previewMode === "mobile" ? "flex-nowrap overflow-x-auto pb-1 px-1 min-w-0" : "flex-wrap"
+              )}>
               {pages.map((page) => (
                 <button
                   key={page.key}
                   type="button"
                   onClick={() => setActivePage(page.key)}
                   className={cn(
-                    "rounded-full border px-3 py-1 text-xs font-medium",
+                    "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                    previewMode === "mobile" && "px-3 py-1",
                     activePage === page.key
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-muted-foreground"
+                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                      : "border-border bg-background text-muted-foreground hover:bg-muted/50"
                   )}
                 >
                   {page.label}
@@ -471,22 +685,25 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
           </div>
 
           {activePage === "home" && (
-            <div>
-              <div className={cn("rounded-t-2xl p-6", paletteStyles.heroBg)}>
-                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,240px)]">
-                  <div className="space-y-4">
+            <div className="animate-fade-in">
+              <div className={cn("rounded-t-2xl p-4 sm:p-6", paletteStyles.heroBg, previewMode === "mobile" && "p-4")}>
+                <div className={cn(
+                  "grid gap-4 sm:gap-6",
+                  previewMode === "mobile" ? "grid-cols-1" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,240px)]"
+                )}>
+                  <div className="space-y-3 sm:space-y-4">
                     <p className={cn("text-xs font-semibold uppercase tracking-[0.2em]", paletteStyles.accent)}>
                       {previewBrand}
                     </p>
-                    <h2 className="text-3xl font-bold md:text-4xl">{heroHeadline}</h2>
+                    <h2 className={cn("font-bold", previewMode === "mobile" ? "text-xl sm:text-2xl" : "text-3xl md:text-4xl")}>{heroHeadline}</h2>
                     <p className="text-sm text-muted-foreground">{heroSubhead}</p>
                     <div className="flex flex-wrap gap-2">
                       <Button className={cn("rounded-full", paletteStyles.button)}>{heroPrimary}</Button>
-                      <Button variant="outline" className="rounded-full">{heroSecondary}</Button>
+                      <Button variant="outline" className={cn("rounded-full border-2", paletteStyles.softBorder, paletteStyles.accent, "hover:bg-muted/50")}>{heroSecondary}</Button>
                     </div>
                     <p className="text-xs text-muted-foreground">{toneLine}</p>
                   </div>
-                  <div className="relative h-44 overflow-hidden rounded-xl border border-white/70 bg-white/80 shadow-sm">
+                  <div className={cn("relative overflow-hidden rounded-xl border border-white/70 bg-white/80 shadow-md", previewMode === "mobile" ? "aspect-video min-h-36" : "h-44")}>
                     <Image
                       src={template.heroImage}
                       alt={t("imageAlt", { brand: previewBrand })}
@@ -498,9 +715,12 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 </div>
               </div>
 
-              <div className="grid gap-6 p-6 md:grid-cols-3">
+              <div className={cn(
+                "grid gap-4 sm:gap-6 p-4 sm:p-6",
+                previewMode === "mobile" ? "grid-cols-1 p-4" : "md:grid-cols-3"
+              )}>
                 {services.map((service, index) => (
-                  <div key={index} className={cn("rounded-xl border p-4", paletteStyles.softBorder, paletteStyles.softBg)}>
+                  <div key={index} className={cn("rounded-xl border p-4 shadow-sm", paletteStyles.softBorder, paletteStyles.softBg)}>
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       {t("labels.service")}
                     </p>
@@ -510,11 +730,14 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 ))}
               </div>
 
-              <div className="px-6 pb-6">
+              <div className={cn("px-4 pb-4 sm:px-6 sm:pb-6", previewMode === "mobile" && "px-4 pb-4")}>
                 <h3 className="text-sm font-semibold text-foreground">{t("labels.testimonials")}</h3>
-                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                <div className={cn(
+                  "mt-4 grid gap-4",
+                  previewMode === "mobile" ? "grid-cols-1" : "md:grid-cols-2"
+                )}>
                   {testimonials.map((item, index) => (
-                    <div key={index} className={cn("rounded-xl border p-4", paletteStyles.softBorder, paletteStyles.softBg)}>
+                    <div key={index} className={cn("rounded-xl border p-4 shadow-sm", paletteStyles.softBorder, paletteStyles.softBg)}>
                       <p className="text-sm text-muted-foreground">“{item.quote}”</p>
                       <p className="mt-3 text-sm font-semibold text-foreground">{item.name}</p>
                       <p className="text-xs text-muted-foreground">{item.role}</p>
@@ -523,11 +746,11 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 </div>
               </div>
 
-              <div className={cn("border-t px-6 py-6", paletteStyles.softBorder)}>
+              <div className={cn("border-t px-4 py-4 sm:px-6 sm:py-6", paletteStyles.softBorder, previewMode === "mobile" && "px-4 py-4")}>
                 <h3 className="text-sm font-semibold text-foreground">{t("labels.faq")}</h3>
                 <div className="mt-4 space-y-3">
                   {faqs.map((item, index) => (
-                    <div key={index} className={cn("rounded-lg border p-4", paletteStyles.softBorder, paletteStyles.softBg)}>
+                    <div key={index} className={cn("rounded-xl border p-4 shadow-sm", paletteStyles.softBorder, paletteStyles.softBg)}>
                       <p className="text-sm font-semibold text-foreground">{item.q}</p>
                       <p className="mt-2 text-xs text-muted-foreground">{item.a}</p>
                     </div>
@@ -535,7 +758,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 </div>
               </div>
 
-              <div className={cn("border-t bg-background px-6 py-5", paletteStyles.softBorder)}>
+              <div className={cn("border-t bg-background px-4 py-4 sm:px-6 sm:py-5", paletteStyles.softBorder, previewMode === "mobile" && "px-4 py-4")}>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-sm font-semibold text-foreground">{t("nextStepTitle")}</p>
@@ -550,18 +773,24 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
           )}
 
           {activePage === "about" && (
-            <div className="p-6">
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
+            <div className={cn("animate-fade-in", previewMode === "mobile" ? "p-4" : "p-6")}>
+              <div className={cn(
+                "grid gap-6",
+                previewMode === "mobile" ? "grid-cols-1" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)]"
+              )}>
                 <div>
                   <p className={cn("text-xs font-semibold uppercase tracking-[0.2em]", paletteStyles.accent)}>
                     {t("labels.about")}
                   </p>
                   <h2 className="mt-3 text-2xl font-semibold">{aboutTitle}</h2>
                   <p className="mt-3 text-sm text-muted-foreground">{aboutBody}</p>
-                  <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                  <div className={cn(
+                    "mt-6 grid gap-3",
+                    previewMode === "mobile" ? "grid-cols-1" : "sm:grid-cols-3"
+                  )}>
                     {["stat1", "stat2", "stat3"].map((key) => (
-                      <div key={key} className={cn("rounded-lg border p-3", paletteStyles.softBorder, paletteStyles.softBg)}>
-                        <p className="text-xs text-muted-foreground">{t(`defaults.stats.${key}.label`)}</p>
+                      <div key={key} className={cn("min-w-0 rounded-xl border p-3 shadow-sm", paletteStyles.softBorder, paletteStyles.softBg)}>
+                        <p className="text-xs text-muted-foreground break-words">{t(`defaults.stats.${key}.label`)}</p>
                         <p className="mt-1 text-sm font-semibold text-foreground">{t(`defaults.stats.${key}.value`)}</p>
                       </div>
                     ))}
@@ -581,7 +810,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
           )}
 
           {activePage === "services" && (
-            <div className="p-6">
+            <div className={cn("animate-fade-in", previewMode === "mobile" ? "p-4" : "p-6")}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-semibold">{t("labels.services")}</h2>
@@ -598,7 +827,10 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                   {t("actions.resetServices")}
                 </Button>
               </div>
-              <div className="mt-6 grid gap-4 md:grid-cols-3">
+              <div className={cn(
+                "mt-6 grid gap-4",
+                previewMode === "mobile" ? "grid-cols-1" : "md:grid-cols-3"
+              )}>
                 {services.map((service, index) => {
                   const isActive = index === activeServiceIndex;
                   return (
@@ -607,7 +839,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                       type="button"
                       onClick={() => setActiveServiceIndex(index)}
                       className={cn(
-                        "rounded-xl border p-4 text-start transition-all",
+                        "rounded-xl border p-4 text-start transition-all shadow-sm hover:shadow-md",
                         paletteStyles.softBorder,
                         isActive ? paletteStyles.highlight : paletteStyles.softBg,
                         isActive ? "shadow-sm" : "hover:shadow-sm"
@@ -622,7 +854,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                   );
                 })}
               </div>
-              <div className={cn("mt-6 rounded-xl border p-4", paletteStyles.softBorder, paletteStyles.softBg)}>
+              <div className={cn("mt-6 rounded-xl border p-4 shadow-sm", paletteStyles.softBorder, paletteStyles.softBg)}>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {t("labels.serviceDetail")}
                 </p>
@@ -634,7 +866,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 </p>
               </div>
 
-              <div className={cn("mt-6 rounded-xl border p-4", paletteStyles.softBorder, paletteStyles.softBg)}>
+              <div className={cn("mt-6 rounded-xl border p-4 shadow-sm", paletteStyles.softBorder, paletteStyles.softBg)}>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {widgetConfig.title}
                 </p>
@@ -777,11 +1009,14 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 )}
 
                 {mockItems.length > 0 && (
-                  <div className="mt-4 grid gap-3 md:grid-cols-2">
+                  <div className={cn(
+                      "mt-4 grid gap-3",
+                      previewMode === "mobile" ? "grid-cols-1" : "md:grid-cols-2"
+                    )}>
                     {mockItems.map((item) => (
                       <div
                         key={item.title}
-                        className={cn("rounded-lg border p-3", paletteStyles.softBorder, "bg-background")}
+                        className={cn("rounded-xl border p-3 shadow-sm", paletteStyles.softBorder, "bg-background")}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm font-semibold text-foreground">{item.title}</p>
@@ -806,30 +1041,36 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
           )}
 
           {activePage === "contact" && (
-            <div className="p-6">
-              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)]">
+            <div className={cn("animate-fade-in", previewMode === "mobile" ? "p-4" : "p-6")}>
+              <div className={cn(
+                "grid gap-6",
+                previewMode === "mobile" ? "grid-cols-1" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)]"
+              )}>
                 <div>
                   <h2 className="text-2xl font-semibold">{contactTitle}</h2>
                   <p className="mt-2 text-sm text-muted-foreground">{contactBody}</p>
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    <div className={cn("rounded-lg border px-3 py-2 text-xs text-muted-foreground", paletteStyles.softBorder, paletteStyles.softBg)}>
+                  <div className={cn(
+                  "mt-6 grid gap-3",
+                  previewMode === "mobile" ? "grid-cols-1" : "sm:grid-cols-2"
+                )}>
+                    <div className={cn("min-w-0 rounded-xl border px-3 py-2 text-xs text-muted-foreground shadow-sm break-words", paletteStyles.softBorder, paletteStyles.softBg)}>
                       {t("defaults.contactFieldName")}
                     </div>
-                    <div className={cn("rounded-lg border px-3 py-2 text-xs text-muted-foreground", paletteStyles.softBorder, paletteStyles.softBg)}>
+                    <div className={cn("min-w-0 rounded-xl border px-3 py-2 text-xs text-muted-foreground shadow-sm break-words", paletteStyles.softBorder, paletteStyles.softBg)}>
                       {t("defaults.contactFieldEmail")}
                     </div>
-                    <div className={cn("rounded-lg border px-3 py-2 text-xs text-muted-foreground", paletteStyles.softBorder, paletteStyles.softBg)}>
+                    <div className={cn("min-w-0 rounded-xl border px-3 py-2 text-xs text-muted-foreground shadow-sm break-words", paletteStyles.softBorder, paletteStyles.softBg)}>
                       {t("defaults.contactFieldCompany")}
                     </div>
-                    <div className={cn("rounded-lg border px-3 py-2 text-xs text-muted-foreground", paletteStyles.softBorder, paletteStyles.softBg)}>
+                    <div className={cn("min-w-0 rounded-xl border px-3 py-2 text-xs text-muted-foreground shadow-sm break-words", paletteStyles.softBorder, paletteStyles.softBg)}>
                       {t("defaults.contactFieldBudget")}
                     </div>
                   </div>
-                  <div className={cn("mt-3 rounded-lg border px-3 py-6 text-xs text-muted-foreground", paletteStyles.softBorder, paletteStyles.softBg)}>
+                  <div className={cn("mt-3 rounded-xl border px-3 py-6 text-xs text-muted-foreground shadow-sm", paletteStyles.softBorder, paletteStyles.softBg)}>
                     {t("defaults.contactFieldMessage")}
                   </div>
                 </div>
-                <div className={cn("rounded-xl border p-4", paletteStyles.softBorder, paletteStyles.highlight)}>
+                <div className={cn("rounded-xl border p-4 shadow-sm", paletteStyles.softBorder, paletteStyles.highlight)}>
                   <p className="text-xs uppercase tracking-wide text-muted-foreground">{t("labels.nextStep")}</p>
                   <p className="mt-2 text-sm font-semibold text-foreground">{t("defaults.contactCardTitle")}</p>
                   <p className="mt-2 text-xs text-muted-foreground">{t("defaults.contactCardBody")}</p>

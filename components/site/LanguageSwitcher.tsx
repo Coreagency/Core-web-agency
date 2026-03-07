@@ -26,7 +26,7 @@ export function LanguageSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="sm" className="rounded-xl font-medium">
           {t("language")}
         </Button>
       </DropdownMenuTrigger>

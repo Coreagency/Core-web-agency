@@ -287,7 +287,14 @@
       "nextStep": "Next step"
     },
     "actions": {
-      "resetServices": "Reset services"
+      "resetServices": "Reset services",
+      "resetAll": "Reset all",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all"
+    },
+    "preview": {
+      "desktop": "Desktop",
+      "mobile": "Mobile"
     },
     "servicesInteractive": {
       "confirmed": "Selected: {date} at {time}",
@@ -347,7 +354,9 @@
       "emerald": "Emerald",
       "amber": "Amber",
       "sky": "Sky",
-      "slate": "Slate"
+      "slate": "Slate",
+      "pink": "Pink",
+      "purple": "Purple"
     },
     "widgets": {
       "retail": [
@@ -1000,19 +1009,23 @@
       "starter": {
         "name": "Starter",
         "price": "$1,500",
-        "desc": "Landing page and conversion setup for early-stage teams."
+        "desc": "Landing page and conversion setup for early-stage teams.",
+        "features": "1–2 page site|Lead form & basic analytics|Mobile responsive|Up to 2 revisions"
       },
       "growth": {
         "name": "Growth",
         "price": "$3,500",
-        "desc": "Multi-page website and lead automation for scaling businesses."
+        "desc": "Multi-page website and lead automation for scaling businesses.",
+        "features": "Up to 5 pages|Booking or contact automation|SEO basics|Analytics dashboard|Up to 4 revisions"
       },
       "scale": {
         "name": "Scale",
         "price": "$6,500",
-        "desc": "Advanced web app experience with dashboards and integrations."
+        "desc": "Advanced web app experience with dashboards and integrations.",
+        "features": "Full web app or dashboard|Integrations (CRM, payments)|Custom features|Dedicated support|Unlimited revisions"
       }
     },
+    "mostPopular": "Most popular",
     "faqItems": {
       "q1": {
         "q": "How quickly can we launch?",
@@ -1060,11 +1073,14 @@
   },
   "pricingPage": {
     "title": "Pricing",
-    "description": "Choose a package and customize it to your goals."
+    "description": "Choose a package and customize it to your goals.",
+    "intro": "All packages include a free discovery call, clear scope, and transparent timeline.",
+    "from": "From"
   },
   "caseStudiesPage": {
     "title": "Case studies",
-    "description": "Real outcomes from product and growth engagements."
+    "description": "Real outcomes from product and growth engagements.",
+    "empty": "No case studies published yet. Check back soon."
   },
   "caseStudyDetail": {
     "challengeTitle": "Challenge",
@@ -1077,6 +1093,8 @@
     "title": "Contact us",
     "description": "Tell us about your project and we will get back to you shortly.",
     "replyExpectation": "We reply within 24 hours. Free 15‑min discovery call to align on goals and next steps.",
+    "preferBook": "Prefer to book a call?",
+    "bookLink": "Book a call",
     "dataNote": "We use your details only to respond to your request and will not share them with third parties.",
     "name": "Name",
     "email": "Email",
@@ -1265,7 +1283,15 @@
   "bookPage": {
     "title": "Book a discovery call",
     "description": "Pick a time that works for your team and we will discuss goals, scope, and next steps.",
-    "fallback": "Set NEXT_PUBLIC_CALENDLY_URL to display your booking widget."
+    "note": "Free 15‑min call. No commitment.",
+    "expectTitle": "What to expect",
+    "expect1": "15‑minute call to align on your goals and timeline.",
+    "expect2": "Clear next steps and a proposal tailored to your needs.",
+    "expect3": "No pressure—we explore fit before any commitment.",
+    "preferEmail": "Prefer to email?",
+    "contactLink": "Contact us",
+    "fallback": "Booking is being set up. In the meantime, you can reach us directly.",
+    "fallbackCta": "Contact us instead"
   },
   "contentPage": {
     "title": "Content management",
