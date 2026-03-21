@@ -815,6 +815,7 @@ export function DemoBuilderPage({ locale }: { locale: string }) {
                 <div>
                   <h2 className="text-2xl font-semibold">{t("labels.services")}</h2>
                   <p className="mt-2 text-sm text-muted-foreground">{t("defaults.servicesIntro")}</p>
+                  <p className="mt-2 text-xs text-muted-foreground">{t("servicesNote")}</p>
                 </div>
                 <Button
                   variant="outline"

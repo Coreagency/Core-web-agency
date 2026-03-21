@@ -270,6 +270,7 @@
     "ctaSecondary": "View services",
     "nextStepTitle": "Ready to personalize more?",
     "nextStepBody": "We can tailor this demo to your exact offer and visuals.",
+    "servicesNote": "Note: service widgets are visual-only. We can build any feature you need.",
     "imageAlt": "{brand} demo image",
     "pages": {
       "home": "Home",
